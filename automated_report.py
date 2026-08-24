@@ -103,14 +103,10 @@ def generate_report():
 
     # Step 3: Generate with Claude
     print("[3/4] Generating report with Claude...")
-    temp_file = os.path.join(PROJECT_DIR, ".temp_prompt.md")
     try:
-        with open(temp_file, "w", encoding="utf-8") as f:
-            f.write(final_prompt)
-
-        ps_cmd = f'Get-Content "{temp_file}" -Raw | claude --print --no-session-persistence'
         result = subprocess.run(
-            ["powershell", "-Command", ps_cmd],
+            ["claude", "--print", "--no-session-persistence"],
+            input=final_prompt,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -119,6 +115,8 @@ def generate_report():
         )
 
         print(f"[3/4] Claude exit code: {result.returncode}, output: {len(result.stdout)} chars")
+        if result.returncode != 0:
+            print(f"[3/4] stderr: {result.stderr[:400]}")
 
         if result.returncode == 0 and result.stdout.strip():
             with open(output_file, "w", encoding="utf-8") as f:
@@ -129,7 +127,7 @@ def generate_report():
                 log.write(f"{today} {msg}\n")
             return output_file
         else:
-            error_msg = f"Error: returncode={result.returncode}, stderr={result.stderr[:200]}"
+            error_msg = f"Error: returncode={result.returncode}, stderr={result.stderr[:200]}, stdout={result.stdout[:100]}"
             print(error_msg)
             with open(log_file, "a") as log:
                 log.write(f"{today} {error_msg}\n")
@@ -147,12 +145,6 @@ def generate_report():
         with open(log_file, "a") as log:
             log.write(f"{today} {error_msg}\n")
         return None
-    finally:
-        if os.path.exists(temp_file):
-            try:
-                os.remove(temp_file)
-            except Exception:
-                pass
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-"""
-publish_to_web.py — Publishes daily market reports to the PrudentSigma GitHub Pages site.
+﻿"""
+publish_to_web.py — Publishes daily market reports to the π² GitHub Pages site.
 
 Steps:
-  1. Convert the .md report to a styled HTML page (matching PrudentSigma design)
+  1. Convert the .md report to a styled HTML page (matching π² design)
   2. Update reports/index.json with the new entry
   3. Push both files to the gh-pages branch via git worktree
 """
@@ -44,10 +44,10 @@ def _strip_report_text(md_text):
     """Strip Claude preamble and code fence wrappers from the report."""
     lines = md_text.split("\n")
 
-    # Find start: first line with ════ or PRUDENTSIGMA
+    # Find start: first line with ════ or brand header (supports both old PRUDENTSIGMA and new PSQUARE)
     start = 0
     for i, line in enumerate(lines):
-        if "════" in line or "PRUDENTSIGMA" in line:
+        if "════" in line or "PRUDENTSIGMA" in line or "PSQUARE" in line:
             # Check if the preceding line was a ``` fence
             if i > 0 and lines[i - 1].strip().startswith("```"):
                 start = i  # skip the fence, start at ════
@@ -92,13 +92,14 @@ def _convert_report_to_html_body(report_text):
         stripped = line.strip()
 
         # ════ header line → report title block
-        if "════" in stripped and "PRUDENTSIGMA" not in stripped:
+        is_brand_header = "PRUDENTSIGMA" in stripped or "PSQUARE" in stripped
+        if "════" in stripped and not is_brand_header:
             html_lines.append('<span class="rpt-rule">════════════════════════════════════════════════════════════════════════════════</span>')
             i += 1
             continue
 
-        # PRUDENTSIGMA header line
-        if "PRUDENTSIGMA" in stripped and "════" not in stripped:
+        # Brand header line (PRUDENTSIGMA or PSQUARE)
+        if is_brand_header and "════" not in stripped:
             escaped = _escape_html(stripped)
             html_lines.append(f'<span class="rpt-header">{escaped}</span>')
             i += 1
@@ -151,7 +152,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
 
     base_url = "https://pavlise.github.io/prudentsigma-dashboard/"
     report_url = f"{base_url}reports/report_{date}.html"
-    og_desc = f"PrudentSigma Daily Market Report for {display_date}. Macro analysis, technical snapshot, investment ideas."
+    og_desc = f"π² Daily Market Report for {display_date}. Macro analysis, technical snapshot, investment ideas."
 
     # Build prev/next nav HTML
     prev_html = ""
@@ -179,16 +180,16 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Market Report {display_date} — PrudentSigma</title>
+  <title>Market Report {display_date} — π²</title>
   <meta name="description" content="{og_desc}">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PrudentSigma">
-  <meta property="og:title" content="Market Report {display_date} — PrudentSigma">
+  <meta property="og:site_name" content="π²">
+  <meta property="og:title" content="Market Report {display_date} — π²">
   <meta property="og:description" content="{og_desc}">
   <meta property="og:url" content="{report_url}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Market Report {display_date} — PrudentSigma">
+  <meta name="twitter:title" content="Market Report {display_date} — π²">
   <meta name="twitter:description" content="{og_desc}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,10 +294,10 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
   <div class="container">
     <a href="../index.html" class="nav-logo">
       <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="60" r="56" stroke="url(#rpt-nfg)" stroke-width="1" opacity="0.35"/>
-        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#rpt-nsg)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#rpt-nfg)" stroke-width="1.5" fill="none"/>
+        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
         <defs>
-          <linearGradient id="rpt-nsg" x1="28" y1="32" x2="92" y2="86" gradientUnits="userSpaceOnUse">
+          <linearGradient id="rpt-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
             <stop offset="50%" stop-color="#DFB06A"/>
             <stop offset="100%" stop-color="#C5923A"/>
@@ -307,7 +308,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
           </linearGradient>
         </defs>
       </svg>
-      PrudentSigma
+      π²
     </a>
     <div class="nav-links">
       <a href="../about.html">About</a>
@@ -358,7 +359,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
   <div class="container">
     <span class="label anim-1">Daily Market Report</span>
     <h1 class="display anim-2" style="max-width:700px;">{display_date}</h1>
-    <p class="subtitle anim-3" style="max-width:500px; margin-top:16px;">PrudentSigma Market Intelligence — Macro, Technicals, and Ideas.</p>
+    <p class="subtitle anim-3" style="max-width:500px; margin-top:16px;">π² Market Intelligence — Macro, Technicals, and Ideas.</p>
   </div>
 </section>
 
@@ -368,7 +369,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
     <a href="../newsletter.html#daily-reports" class="back-link">&#8592; Back to all reports</a>
     <div class="report-meta">
       <span class="report-meta-badge">Date: {date}</span>
-      <span class="report-meta-badge">Source: PrudentSigma AI Research</span>
+      <span class="report-meta-badge">Source: π² AI Research</span>
       <span class="report-meta-badge">{read_time}</span>
     </div>
     <div class="report-wrapper reveal">
@@ -386,16 +387,16 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="24" height="24" viewBox="0 0 120 120" fill="none">
-            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#rpt-ffg)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             <defs>
-              <linearGradient id="rpt-ffg" x1="28" y1="32" x2="92" y2="86" gradientUnits="userSpaceOnUse">
+              <linearGradient id="rpt-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
                 <stop offset="50%" stop-color="#DFB06A"/>
                 <stop offset="100%" stop-color="#C5923A"/>
               </linearGradient>
             </defs>
           </svg>
-          PrudentSigma
+          π²
         </div>
         <p class="footer-tagline">A finance and decision-intelligence platform for serious people.</p>
       </div>
@@ -426,7 +427,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-bottom-copy">&copy; 2025 PrudentSigma. All rights reserved.</p>
+      <p class="footer-bottom-copy">&copy; 2026 π². All rights reserved.</p>
       <div class="footer-bottom-links">
         <a href="#">Privacy Policy</a>
         <a href="#">Terms of Use</a>
@@ -481,10 +482,10 @@ def publish_report(report_md_path, date):
         _log(f"Error converting report to HTML: {e}")
         return False
 
-    # 2. Clean up any existing worktree
-    if os.path.exists(WORKTREE_PATH):
-        _run(["git", "worktree", "remove", "--force", WORKTREE_PATH])
-        shutil.rmtree(WORKTREE_PATH, ignore_errors=True)
+    # 2. Clean up any existing worktree (remove from git registry + filesystem)
+    _run(["git", "worktree", "remove", "--force", WORKTREE_PATH])
+    shutil.rmtree(WORKTREE_PATH, ignore_errors=True)
+    _run(["git", "worktree", "prune"])  # prune stale entries even if remove failed
 
     # 3. Fetch latest gh-pages from origin
     _run(["git", "fetch", "origin", "gh-pages"])
