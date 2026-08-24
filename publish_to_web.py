@@ -293,7 +293,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
 <nav class="nav" id="main-nav">
   <div class="container">
     <a href="../index.html" class="nav-logo">
-      <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#rpt-nfg)" stroke-width="1.5" fill="none"/>
         <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
         <defs>
@@ -386,7 +386,7 @@ def build_report_html(md_text, date, display_date, prev_report=None, next_report
     <div class="footer-grid">
       <div class="footer-col">
         <div class="footer-logo">
-          <svg width="24" height="24" viewBox="0 0 120 120" fill="none">
+          <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
             <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="rpt-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
