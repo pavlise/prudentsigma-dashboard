@@ -44,3 +44,7 @@ Prudentsigma_idea.docx
 # Credentials
 google_drive_credentials.json
 email_config.py
+
+# File inventories of personal/work folders — local only
+scripts/inventory.json
+scripts/duplicates.json
