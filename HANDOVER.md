@@ -148,3 +148,10 @@ schtasks /Delete /TN "PrudentSigma Dashboard" /F
 
 ## 6. Not in this repo (personal, kept local on purpose)
 `Applications - WORK/`, `Brightpool-IG/`, `WealthManagement/`, `Yoni_memclawgit/`, `etoro/`, `FasoulaHouseProject/`, `Prudentsigma_idea.docx`. Copy them by hand if you need them on the new machine.
+
+## 7. Claude Code skills (separate private repo)
+The skills (deep-research, deep-financial-research, cyprus-tax, finance-cv-tailor, value-investing-evaluation and 49 others) live in **private** repo `pavlise/claude-skills`. Restore them on the new machine:
+```powershell
+git clone https://github.com/pavlise/claude-skills.git "$env:USERPROFILE\.claude\skills"
+```
+Its README lists the commands to reinstall the store plugins (`frontend-design`, `financial-analysis`, `wealth-management`).
