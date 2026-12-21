@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Report December 21, 2026 — PrudentSigma</title>
+  <meta name="description" content="PrudentSigma Daily Market Report for December 21, 2026. Macro analysis, technical snapshot, investment ideas.">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PrudentSigma">
+  <meta property="og:title" content="Market Report December 21, 2026 — PrudentSigma">
+  <meta property="og:description" content="PrudentSigma Daily Market Report for December 21, 2026. Macro analysis, technical snapshot, investment ideas.">
+  <meta property="og:url" content="https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-12-21.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Market Report December 21, 2026 — PrudentSigma">
+  <meta name="twitter:description" content="PrudentSigma Daily Market Report for December 21, 2026. Macro analysis, technical snapshot, investment ideas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .report-wrapper {
+      background: var(--navy-800);
+      border: 1px solid var(--navy-600);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      overflow-x: auto;
+    }
+    .report-pre {
+      font-family: 'DM Mono', 'Courier New', monospace;
+      font-size: 0.8125rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-2);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 0;
+    }
+    .rpt-rule {
+      color: var(--gold-deep);
+      opacity: 0.6;
+      display: block;
+    }
+    .rpt-header {
+      color: var(--gold-warm);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      display: block;
+    }
+    .rpt-sep {
+      color: var(--navy-600);
+      display: block;
+    }
+    .rpt-section {
+      color: var(--gold-mid);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      display: block;
+      padding: 4px 0;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color var(--transition-fast);
+      margin-bottom: 48px;
+      display: block;
+    }
+    .back-link:hover { color: var(--gold-warm); }
+    .report-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .report-meta-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .report-nav-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--gold-mid);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 150ms ease;
+    }
+    .report-nav-btn:hover { color: var(--gold-warm); }
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-mid));
+      z-index: 9999;
+      transition: width 0.1s linear;
+      width: 0%;
+    }
+  </style>
+</head>
+<body>
+<div class="read-progress" id="read-progress"></div>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">
+      <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#rpt-nfg)" stroke-width="1.5" fill="none"/>
+        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <defs>
+          <linearGradient id="rpt-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C5923A"/>
+            <stop offset="50%" stop-color="#DFB06A"/>
+            <stop offset="100%" stop-color="#C5923A"/>
+          </linearGradient>
+          <linearGradient id="rpt-nfg" x1="4" y1="4" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#C5923A" stop-opacity="0.6"/>
+            <stop offset="1" stop-color="#C5923A" stop-opacity="0.1"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      PrudentSigma
+    </a>
+    <div class="nav-links">
+      <a href="../about.html">About</a>
+      <a href="../newsletter.html" class="active">Financial News</a>
+      <a href="../consulting.html">Consulting</a>
+      <a href="../insights.html">Insights</a>
+      <a href="../tools.html">Tools</a>
+    </div>
+    <div class="nav-cta">
+      <a href="../contact.html" class="btn btn-primary">Book a Call</a>
+      <button class="nav-burger" id="nav-burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <div class="tradingview-widget-container" style="height:100%;width:100%;">
+    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        {"proName": "TVC:SPX", "title": "S&P 500"},
+        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
+        {"description": "DXY", "proName": "TVC:DXY"},
+        {"description": "Gold", "proName": "TVC:GOLD"},
+        {"description": "Silver", "proName": "TVC:SILVER"},
+        {"description": "WTI Crude", "proName": "TVC:USOIL"},
+        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
+        {"description": "EUR/USD", "proName": "FX:EURUSD"},
+        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
+        {"description": "USD/JPY", "proName": "FX:USDJPY"}
+      ],
+      "showSymbolLogo": false,
+      "isTransparent": true,
+      "displayMode": "adaptive",
+      "colorTheme": "dark",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="label anim-1">Daily Market Report</span>
+    <h1 class="display anim-2" style="max-width:700px;">December 21, 2026</h1>
+    <p class="subtitle anim-3" style="max-width:500px; margin-top:16px;">PrudentSigma Market Intelligence — Macro, Technicals, and Ideas.</p>
+  </div>
+</section>
+
+<!-- REPORT CONTENT -->
+<section class="section">
+  <div class="container">
+    <a href="../newsletter.html#daily-reports" class="back-link">&#8592; Back to all reports</a>
+    <div class="report-meta">
+      <span class="report-meta-badge">Date: 2026-12-21</span>
+      <span class="report-meta-badge">Source: PrudentSigma AI Research</span>
+      <span class="report-meta-badge">8 min read</span>
+    </div>
+    <div class="report-wrapper reveal">
+      <pre class="report-pre"><span class="rpt-rule">════════════════════════════════════════════════════════════════════════════════</span>
+<span class="rpt-header">PRUDENTSIGMA DAILY MARKET REPORT  |  2026-12-21  |  06:30 UTC</span>
+  "Smarter Strategies. Prudent Growth."
+<span class="rpt-rule">════════════════════════════════════════════════════════════════════════════════</span>
+```
+
+&gt; <strong style="color:var(--text-1);font-weight:500;">⚠ DATA NOTICE: REVIEW BEFORE PUBLISHING</strong>
+&gt; - <strong style="color:var(--text-1);font-weight:500;">No live news in this edition.</strong> Exa was unavailable and WebSearch permission was not granted. No headlines, geopolitical developments, Fed commentary or economic consensus were checked. The analysis rests on the pre-fetched market data.
+&gt; - <strong style="color:var(--text-1);font-weight:500;">1D% is unusable.</strong> Every asset shows +0.00%, including 24-hour markets such as BTC. This looks like a pre-open data artifact, not a flat session. Use 5D%.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## SECTION 1: MACRO PULSE (5-MINUTE READ)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<strong style="color:var(--text-1);font-weight:500;">Dominant Macro Theme Today:</strong>
+A sharp but narrow relief rally is running into tight financial conditions. SPX gained 4.53% in five days and VIX fell from about 24.6 to 17.39. Over the same period the 10Y yield rose about 12bp to 4.98%, and DXY sits just below its 52-week high. *This theme is inferred from prices; the news drivers are unverified.*
+
+<strong style="color:var(--text-1);font-weight:500;">Key Data Points:</strong>
+
+| Asset | Price/Level | 1D%* | 5D% | Key Level to Watch |
+|---|---|---|---|---|
+| SPX | 7,301.33 | n/a | +4.53% | 7,379 (SMA200), then 7,439 (SMA50) |
+| NDX | 27,827 | n/a | +7.23% | 27,869 (SMA50), then 28,240 (SMA200) |
+| DXY | 106.325 | n/a | +0.57% | 106.62 (52W high) |
+| Gold (XAU/USD) | 3,673.90 | n/a | -1.72% | 3,535.80 (20D low) |
+| Silver (XAG/USD) | 43.105 | n/a | +0.39% | 40.05 (52W low); 45.93 (20D high) |
+| WTI Crude | 80.83 | n/a | +6.24% | 81.64 (SMA20) |
+| US 10Y Yield | 4.98% | n/a | +2.47% | 5.00%, then 5.31% (52W high) |
+| VIX | 17.39 | n/a | -29.34% | 20.29 (current VIX3M) |
+| BTC/USD | 45,822 | n/a | +4.17% | 43,018 (52W low) |
+
+*\*The feed shows +0.00% for all assets; see notice.*
+
+<strong style="color:var(--text-1);font-weight:500;">Market Regime Today:</strong> Mixed (tactical risk-on inside a bearish structure)
+<strong style="color:var(--text-1);font-weight:500;">Conviction Level:</strong> Medium
+<strong style="color:var(--text-1);font-weight:500;">Reason:</strong> Falling volatility and firmer high yield (HYG +0.48% over 5D) support the bounce. However, SPX and NDX remain below their 50- and 200-day averages, and seven of eight tracked sectors lagged SPX. A dollar near its high and a 10Y near 5% limit the case for a full risk-on call.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## SECTION 2: TECHNICAL SNAPSHOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<strong style="color:var(--text-1);font-weight:500;">Technical Condition Summary:</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Trend structure:</strong> DXY is the only asset in Section 9 with a full bull structure. SPX and NDX have reclaimed their SMA20s but face layered resistance. NDX's SMA50 (27,869) is below its SMA200 (28,240), while SPX's SMA50 is still above its SMA200. The Nasdaq therefore has the stronger momentum but the weaker long-term structure.
+- <strong style="color:var(--text-1);font-weight:500;">Momentum:</strong> RSI is neutral for SPX (52) and NDX (56), leaving room to extend. DXY at 69 is nearly overbought, which argues against chasing it. MACD reads "Bullish" on every asset, including BTC at 33.4% below its SMA200, so it has little value as a differentiator today.
+- <strong style="color:var(--text-1);font-weight:500;">Volatility:</strong> VIX has halved from 35.89 a month ago. The curve is in contango, with VIX at 0.86x VIX3M, so acute stress has passed. SPX daily ATR is still 1.85%, or about 135 points, so realized ranges have not calmed as much as VIX implies.
+- <strong style="color:var(--text-1);font-weight:500;">Cross-asset signals:</strong>
+  - <strong style="color:var(--text-1);font-weight:500;">Gold is not acting as a haven.</strong> Its 30-day correlation is +0.58 with SPX and only -0.21 with DXY.
+  - <strong style="color:var(--text-1);font-weight:500;">Credit confirms equities for now.</strong> SPX/HYG correlation is 0.71. HYG rose while LQD fell 0.33%, which points to rate pressure, not credit stress.
+  - <strong style="color:var(--text-1);font-weight:500;">Stocks have tolerated higher yields.</strong> SPX/10Y correlation is +0.46. A move through 5% would test that.
+- <strong style="color:var(--text-1);font-weight:500;">Options sentiment:</strong> SPY (0.78) and QQQ (0.80) put/call volumes are neutral. QQQ open interest at 2.23 suggests heavy hedging. That could fuel upside if hedges are unwound, but the figure may still include contracts from Friday's quarterly expiry.
+
+<strong style="color:var(--text-1);font-weight:500;">Sector Rotation:</strong> Technology (+9.84%) beat SPX by 5.31 points and was the only sector to outperform. Healthcare (-4.74 points relative) and Staples (-4.43) lagged most. Selling defensives is risk-on behavior, but Financials and Industrials also trailed, so this is concentrated tech buying and not a broad cyclical rotation. Mega-cap earnings were also split: AAPL, MSFT and NVDA beat last quarter, while AMZN, GOOGL and META missed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## SECTION 3: KEY EVENTS &amp; CATALYSTS (NEXT 5 TRADING DAYS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+*The live economic calendar could not be retrieved. This table shows the holiday schedule and usual release patterns only. Confirm all release dates before trading.*
+
+| Date | Event | Expected Impact | Direction Bias |
+|---|---|---|---|
+| Mon 21 Dec | First session after quarterly expiry; positioning resets | Medium | Neutral |
+| Tue 22 Dec | Data releases <strong style="color:var(--text-1);font-weight:500;">unconfirmed</strong>; liquidity thinning | Medium | Neutral |
+| Wed 23 Dec | EIA crude inventories (usual Wednesday slot, <strong style="color:var(--text-1);font-weight:500;">unconfirmed</strong>); last full session before Christmas | Medium | Neutral |
+| Thu 24 Dec | US equities close early, 1:00pm ET; seasonal "Santa Claus rally" window opens | Low | Mildly bullish |
+| Mon 28 Dec | US reopens after Friday's closure; UK closed for substitute bank holiday | Low | Neutral |
+
+<strong style="color:var(--text-1);font-weight:500;">HIGHEST IMPACT EVENT: the 10Y yield's test of 5.00%</strong>
+
+With no verified data release to rank, the most important catalyst is a price level. The 10Y is 2bp from 5%, and holiday liquidity can exaggerate a break.
+
+- <strong style="color:var(--text-1);font-weight:500;">Yields hold below 5%:</strong> SPX has room to test 7,379–7,439. Tech likely keeps leading.
+- <strong style="color:var(--text-1);font-weight:500;">Yields break and hold above 5%:</strong> the 52-week high of 5.31% comes into view. Tech is most exposed after its 9.84% week, and DXY likely clears 106.62.
+- <strong style="color:var(--text-1);font-weight:500;">Asymmetry:</strong> SPX is 1.9% below its SMA50 but 5.6% above its 20-day low. Near-term reward-to-risk is poor for new index longs at current prices.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## SECTION 4: INVESTMENT IDEAS (RANKED BY CONVICTION)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+*No idea is rated High because the news backdrop is unverified. Risk/reward uses the midpoint of each entry range.*
+
+<strong style="color:var(--text-1);font-weight:500;">#1 — LONG DXY | Conviction: MEDIUM</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Thesis:</strong> The dollar has the cleanest trend on the board, supported by a 10Y near 5%. Buy a pullback, not the high.
+- <strong style="color:var(--text-1);font-weight:500;">Technical setup:</strong> 5.5% above SMA200, RSI 69, BB%B 0.85, ATR about 0.58
+- <strong style="color:var(--text-1);font-weight:500;">Entry:</strong> 105.40–105.80
+- <strong style="color:var(--text-1);font-weight:500;">Target 1:</strong> 106.62 (52W high) | <strong style="color:var(--text-1);font-weight:500;">Target 2:</strong> 108.00
+- <strong style="color:var(--text-1);font-weight:500;">Stop Loss:</strong> 104.50 | <strong style="color:var(--text-1);font-weight:500;">Why:</strong> about one ATR below the SMA20 (105.09); a break there ends the short-term trend
+- <strong style="color:var(--text-1);font-weight:500;">Risk/Reward:</strong> 0.9:1 to T1, 2.2:1 to T2; the trade depends on a breakout
+- <strong style="color:var(--text-1);font-weight:500;">Position Size:</strong> 10% notional (about 0.10% at risk)
+- <strong style="color:var(--text-1);font-weight:500;">Instrument:</strong> Dollar index futures or UUP
+- <strong style="color:var(--text-1);font-weight:500;">Watch:</strong> USD/JPY at 161.88 is near levels that drew Japanese intervention in 2024
+
+<strong style="color:var(--text-1);font-weight:500;">#2 — SHORT SILVER (XAG/USD) | Conviction: MEDIUM</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Thesis:</strong> Silver is in a deep downtrend against a strong dollar. Its 0.63 correlation with SPX means it may offer little protection if equities fall.
+- <strong style="color:var(--text-1);font-weight:500;">Technical setup:</strong> 32.2% below SMA200, 11.5% below SMA50, RSI 43 (not oversold), ATR about 1.68
+- <strong style="color:var(--text-1);font-weight:500;">Entry:</strong> 44.50–45.50, on a bounce toward the 20D high
+- <strong style="color:var(--text-1);font-weight:500;">Target 1:</strong> 40.05 (52W low) | <strong style="color:var(--text-1);font-weight:500;">Target 2:</strong> 37.50
+- <strong style="color:var(--text-1);font-weight:500;">Stop Loss:</strong> 47.00 | <strong style="color:var(--text-1);font-weight:500;">Why:</strong> a clear break of the 45.93 20D high signals a base is forming
+- <strong style="color:var(--text-1);font-weight:500;">Risk/Reward:</strong> 2.5:1 to T1, 3.8:1 to T2
+- <strong style="color:var(--text-1);font-weight:500;">Position Size:</strong> 3% notional (about 0.13% at risk)
+- <strong style="color:var(--text-1);font-weight:500;">Instrument:</strong> Silver futures or SLV puts
+
+<strong style="color:var(--text-1);font-weight:500;">#3 — LONG NDX | Conviction: MEDIUM</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Thesis:</strong> Tech is the only sector attracting relative inflows, and heavy QQQ put positioning could add fuel. Resistance is directly overhead, so wait for a dip.
+- <strong style="color:var(--text-1);font-weight:500;">Technical setup:</strong> At its 20D high, BB%B 0.92, RSI 56, 0.2% below SMA50, ATR about 724
+- <strong style="color:var(--text-1);font-weight:500;">Entry:</strong> 27,100–27,300
+- <strong style="color:var(--text-1);font-weight:500;">Target 1:</strong> 28,240 (SMA200) | <strong style="color:var(--text-1);font-weight:500;">Target 2:</strong> 29,730 (midpoint of SMA200 and 52W high)
+- <strong style="color:var(--text-1);font-weight:500;">Stop Loss:</strong> 26,400 | <strong style="color:var(--text-1);font-weight:500;">Why:</strong> losing the SMA20 (26,634) marks a failed rally
+- <strong style="color:var(--text-1);font-weight:500;">Risk/Reward:</strong> 1.3:1 to T1, 3.2:1 to T2
+- <strong style="color:var(--text-1);font-weight:500;">Position Size:</strong> 5% notional (about 0.15% at risk)
+- <strong style="color:var(--text-1);font-weight:500;">Instrument:</strong> QQQ or Micro Nasdaq futures
+
+<strong style="color:var(--text-1);font-weight:500;">#4 — LONG SPX DOWNSIDE HEDGE | Conviction: MEDIUM</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Thesis:</strong> VIX has halved in a month while SPX remains below key averages. Protection is cheaper just as yields test 5%.
+- <strong style="color:var(--text-1);font-weight:500;">Technical setup:</strong> SPX is below its SMA200 (7,379) and SMA50 (7,439); VIX is 17.39 against VIX3M at 20.29
+- <strong style="color:var(--text-1);font-weight:500;">Entry:</strong> Late-January put spread, about 7,195/6,895 (SMA20/20D low), for 75 points or less
+- <strong style="color:var(--text-1);font-weight:500;">Target 1:</strong> Take half off if SPX reaches 7,000 | <strong style="color:var(--text-1);font-weight:500;">Target 2:</strong> 6,895 (maximum value)
+- <strong style="color:var(--text-1);font-weight:500;">Stop Loss:</strong> Close if SPX closes above 7,439 | <strong style="color:var(--text-1);font-weight:500;">Why:</strong> reclaiming the SMA50 repairs the trend
+- <strong style="color:var(--text-1);font-weight:500;">Risk/Reward:</strong> 3:1 maximum at a 75-point cost; live option prices were not checked
+- <strong style="color:var(--text-1);font-weight:500;">Position Size:</strong> 0.40% of portfolio in premium
+- <strong style="color:var(--text-1);font-weight:500;">Instrument:</strong> SPX or SPY put spread
+
+<strong style="color:var(--text-1);font-weight:500;">#5 — SHORT BTC/USD | Conviction: LOW</strong>
+
+- <strong style="color:var(--text-1);font-weight:500;">Thesis:</strong> Bitcoin has badly lagged the equity rebound, down 23.03% in a month while NDX rose 4.94%. That is a sign of weak underlying demand.
+- <strong style="color:var(--text-1);font-weight:500;">Technical setup:</strong> Below all three SMAs, 33.4% below SMA200, RSI 36, ATR about 2,855
+- <strong style="color:var(--text-1);font-weight:500;">Entry:</strong> 47,500–48,500, around the SMA20 (47,871)
+- <strong style="color:var(--text-1);font-weight:500;">Target 1:</strong> 43,018 (52W low) | <strong style="color:var(--text-1);font-weight:500;">Target 2:</strong> 38,000
+- <strong style="color:var(--text-1);font-weight:500;">Stop Loss:</strong> 51,000 | <strong style="color:var(--text-1);font-weight:500;">Why:</strong> about one ATR above the SMA20; a move there signals a real reversal
+- <strong style="color:var(--text-1);font-weight:500;">Risk/Reward:</strong> 1.7:1 to T1, 3.3:1 to T2
+- <strong style="color:var(--text-1);font-weight:500;">Position Size:</strong> 1.5% notional (about 0.09% at risk)
+- <strong style="color:var(--text-1);font-weight:500;">Instrument:</strong> CME futures or put spreads
+
+<strong style="color:var(--text-1);font-weight:500;">Portfolio note:</strong> Total planned risk is about 0.9% if every stop is hit without gaps. Ideas #1, #2 and #5 would all suffer from a dollar reversal, so treat them as one related theme. Holiday gaps can exceed stops, so cut size before Thursday's early close.
+
+<strong style="color:var(--text-1);font-weight:500;">No trade: WTI.</strong> Its 6.24% weekly gain has stalled just below the SMA20 (81.64), and oil is too headline-sensitive to trade without verified news.
+
+---
+*For information only; not personalized investment advice.*
+
+<strong style="color:var(--text-1);font-weight:500;">To restore news coverage:</strong> allow `WebSearch` in the permissions used by the scheduled run, or reconnect the Exa MCP server, then regenerate this report.</pre>
+    </div>
+  </div>
+</section>
+
+
+<!-- PREV / NEXT NAVIGATION -->
+<section style="padding:40px 0; border-top:1px solid var(--navy-600);">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+      <a href="report_2026-12-20.html" class="report-nav-btn" style="margin-right:auto;">&#8592; December 20, 2026</a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
+            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#rpt-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <defs>
+              <linearGradient id="rpt-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C5923A"/>
+                <stop offset="50%" stop-color="#DFB06A"/>
+                <stop offset="100%" stop-color="#C5923A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          PrudentSigma
+        </div>
+        <p class="footer-tagline">A finance and decision-intelligence platform for serious people.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../newsletter.html">Financial News</a></li>
+          <li><a href="../insights.html">Insights</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="../consulting.html">Consulting</a></li>
+          <li><a href="../tools.html">Tools</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Philosophy</h4>
+        <div class="footer-beliefs">
+          <div class="footer-belief"><span class="footer-belief-num">01</span><span class="footer-belief-text">Risk comes before return</span></div>
+          <div class="footer-belief"><span class="footer-belief-num">02</span><span class="footer-belief-text">Clarity beats complexity</span></div>
+          <div class="footer-belief"><span class="footer-belief-num">03</span><span class="footer-belief-text">Discipline compounds</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-bottom-copy">&copy; 2026 PrudentSigma. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  reveals.forEach(r => ro.observe(r));
+
+  const burger = document.getElementById('nav-burger');
+  const nav = document.getElementById('main-nav');
+  if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
+
+  // Reading progress bar
+  const progressBar = document.getElementById('read-progress');
+  if (progressBar) {
+    window.addEventListener('scroll', function() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+  }
+</script>
+</body>
+</html>
