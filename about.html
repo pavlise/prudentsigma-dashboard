@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — PrudentSigma</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <meta name="description" content="PrudentSigma is built on real market experience. Learn the story, philosophy, and perspective behind the brand.">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
@@ -79,8 +81,8 @@
   <div class="container">
     <a href="index.html" class="nav-logo">
       <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#abt-nfg)" stroke-width="1.5" fill="none"/>
-        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#abt-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="56" stroke="url(#abt-nfg)" stroke-width="1.5" opacity="0.5"/>
+        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#abt-nsg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <defs>
           <linearGradient id="abt-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
@@ -113,31 +115,8 @@
 </nav>
 
 <!-- TICKER BAR -->
-<div class="ticker-bar">
-  <div class="tradingview-widget-container" style="height:100%;width:100%;">
-    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:SPX", "title": "S&P 500"},
-        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
-        {"description": "DXY", "proName": "TVC:DXY"},
-        {"description": "Gold", "proName": "TVC:GOLD"},
-        {"description": "Silver", "proName": "TVC:SILVER"},
-        {"description": "WTI Crude", "proName": "TVC:USOIL"},
-        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
-        {"description": "EUR/USD", "proName": "FX:EURUSD"},
-        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
-        {"description": "USD/JPY", "proName": "FX:USDJPY"}
-      ],
-      "showSymbolLogo": false,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "dark",
-      "locale": "en"
-    }
-    </script>
-  </div>
+<div class="ticker-bar ps-ticker-bar" data-ticker-src="reports/latest.json">
+  <div class="ps-ticker-track" id="ps-ticker-track"></div>
 </div>
 
 <!-- PAGE HERO -->
@@ -324,7 +303,8 @@
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
-            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#abt-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="56" stroke="url(#abt-ffg)" stroke-width="1.5" opacity="0.45"/>
+            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#abt-ffg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="abt-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
@@ -403,5 +383,6 @@
   });
 </script>
 
+<script src="ps-ticker.js" defer></script>
 </body>
 </html>

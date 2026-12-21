@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tools — PrudentSigma</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <meta name="description" content="Practical calculators and frameworks for disciplined financial decisions. Position sizing, risk/reward, and more.">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
@@ -63,6 +65,7 @@
       letter-spacing: 0.04em;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -71,8 +74,8 @@
   <div class="container">
     <a href="index.html" class="nav-logo">
       <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#tls-nfg)" stroke-width="1.5" fill="none"/>
-        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#tls-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="56" stroke="url(#tls-nfg)" stroke-width="1.5" opacity="0.5"/>
+        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#tls-nsg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <defs>
           <linearGradient id="tls-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
@@ -105,31 +108,8 @@
 </nav>
 
 <!-- TICKER BAR -->
-<div class="ticker-bar">
-  <div class="tradingview-widget-container" style="height:100%;width:100%;">
-    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:SPX", "title": "S&P 500"},
-        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
-        {"description": "DXY", "proName": "TVC:DXY"},
-        {"description": "Gold", "proName": "TVC:GOLD"},
-        {"description": "Silver", "proName": "TVC:SILVER"},
-        {"description": "WTI Crude", "proName": "TVC:USOIL"},
-        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
-        {"description": "EUR/USD", "proName": "FX:EURUSD"},
-        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
-        {"description": "USD/JPY", "proName": "FX:USDJPY"}
-      ],
-      "showSymbolLogo": false,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "dark",
-      "locale": "en"
-    }
-    </script>
-  </div>
+<div class="ticker-bar ps-ticker-bar" data-ticker-src="reports/latest.json">
+  <div class="ps-ticker-track" id="ps-ticker-track"></div>
 </div>
 
 <!-- PAGE HERO -->
@@ -389,6 +369,7 @@
       </div>
 
       <div class="calc-result" id="cg-result">
+          <div style="height:220px;margin-top:16px;"><canvas id="cg-chart"></canvas></div>
         <div style="font-family:'DM Mono',monospace; font-size:0.625rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-mid); margin-bottom:20px;">Results</div>
         <div class="calc-result-grid">
           <div class="calc-result-item">
@@ -542,7 +523,8 @@
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
-            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#tls-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="56" stroke="url(#tls-ffg)" stroke-width="1.5" opacity="0.45"/>
+            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#tls-ffg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="tls-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
@@ -700,6 +682,18 @@
     else                    verdict = 'Below minimum threshold. This setup does not offer sufficient compensation for the risk taken.';
 
     document.getElementById('rr-out-verdict').textContent = verdict;
+    const barEl = document.getElementById('rr-payoff-bar');
+    if (barEl) {
+      const span = target - stop;
+      const riskW = ((entry - stop) / span) * 100;
+      const rewW = 100 - riskW;
+      barEl.innerHTML =
+        '<div style="font-family:DM Mono,monospace;font-size:0.7rem;color:var(--text-3);display:flex;justify-content:space-between;margin-bottom:6px;">' +
+        '<span>SL ' + fmtCurrency(stop) + '</span><span style="color:var(--gold-warm)">Entry ' + fmtCurrency(entry) + '</span><span style="color:#62B8AD">Target ' + fmtCurrency(target) + ' (' + fmt(rrRatio,2) + 'R)</span></div>' +
+        '<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--navy-700);">' +
+        '<div style="width:' + riskW.toFixed(1) + '%;background:#E06C75;"></div>' +
+        '<div style="width:' + rewW.toFixed(1) + '%;background:#62B8AD;"></div></div>';
+    }
     resultEl.classList.add('visible');
   }
 
@@ -748,6 +742,37 @@
       milestones.appendChild(row);
     });
     resultEl.classList.add('visible');
+    if (window.Chart && document.getElementById('cg-chart')) {
+      var contrib = parseFloat((document.getElementById('cg-contrib') && document.getElementById('cg-contrib').value) || '0') || 0;
+      var labels = [], totSeries = [], prinSeries = [];
+      var bal = initial, prin = initial;
+      for (var yr = 0; yr <= years; yr++) {
+        labels.push('Yr ' + yr);
+        totSeries.push(Math.round(bal));
+        prinSeries.push(Math.round(prin));
+        bal = (bal + contrib * 12) * (1 + rate / 100);
+        prin += contrib * 12;
+      }
+      if (window._psCgChart) window._psCgChart.destroy();
+      window._psCgChart = new Chart(document.getElementById('cg-chart'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Compounded Value', data: totSeries, borderColor: '#DFB06A', backgroundColor: 'rgba(197,146,58,0.16)', fill: true, tension: 0.3, pointRadius: 2 },
+            { label: 'Principal Invested', data: prinSeries, borderColor: '#5E7A96', borderDash: [4, 4], fill: false, tension: 0.1, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#A8BDD4', font: { family: 'DM Mono', size: 11 } } } },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#5E7A96', font: { family: 'DM Mono', size: 10 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#A8BDD4', font: { family: 'DM Mono', size: 10 }, callback: function(v){ return '$' + v.toLocaleString(); } } }
+          }
+        }
+      });
+    }
   }
   document.querySelectorAll('#cg-initial, #cg-rate, #cg-years').forEach(function(el) {
     el.addEventListener('keydown', function(e){ if (e.key === 'Enter') calcCompoundGrowth(); });
@@ -762,5 +787,6 @@
   });
 </script>
 
+<script src="ps-ticker.js" defer></script>
 </body>
 </html>

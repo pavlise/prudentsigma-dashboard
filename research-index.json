@@ -11,6 +11,12 @@
         "Price": "$138.09",
         "Mkt Cap": "$397B",
         "Verdict": "Overvalued"
+      },
+      "valuation": {
+        "current": 138.09,
+        "fair_value": 102.0,
+        "currency": "$",
+        "upside_pct": -26.1
       }
     },
     {
@@ -24,9 +30,14 @@
         "Price": "$42.62",
         "Mkt Cap": "$63B",
         "Verdict": "Undervalued"
+      },
+      "valuation": {
+        "current": 42.62,
+        "fair_value": 63.0,
+        "currency": "$",
+        "upside_pct": 47.8
       }
-    }
-  ,
+    },
     {
       "ticker": "VOW3",
       "company": "Volkswagen AG",
@@ -38,6 +49,12 @@
         "Price": "€88.24",
         "Mkt Cap": "€45B",
         "Verdict": "Undervalued"
+      },
+      "valuation": {
+        "current": 88.24,
+        "fair_value": 128.0,
+        "currency": "€",
+        "upside_pct": 45.1
       }
     }
   ]
