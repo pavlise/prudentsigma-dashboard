@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Financial News — PrudentSigma</title>
+  <title>Daily Brief — PrudentSigma</title>
+  <link rel="alternate" type="application/rss+xml" title="PrudentSigma Daily Brief" href="reports/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <meta name="description" content="The PrudentSigma Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
@@ -138,12 +139,11 @@
       PrudentSigma
     </a>
     <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="newsletter.html" class="active">Financial News</a>
-      <a href="consulting.html">Consulting</a>
-      <a href="insights.html">Insights</a>
+      <a href="newsletter.html" class="active">Daily Brief</a>
       <a href="company-research.html">Research</a>
       <a href="tools.html">Tools</a>
+      <a href="consulting.html">Consulting</a>
+      <a href="about.html">About</a>
     </div>
     <div class="nav-cta">
       <a href="contact.html" class="btn btn-primary">Book a Call</a>
@@ -163,7 +163,7 @@
 <section class="page-hero">
   <div class="container">
     <span class="label anim-1">The PrudentSigma Note</span>
-    <h1 class="display anim-2" style="max-width:700px;">A weekly letter on financial judgment.</h1>
+    <h1 class="display anim-2" style="max-width:700px;">Institutional Daily Market Intelligence.</h1>
     <p class="subtitle anim-3" style="max-width:560px; margin-top:24px;">Markets. Risk. Capital allocation. Practical thinking for serious people. No noise, no hype, no fake certainty.</p>
   </div>
 </section>
@@ -182,7 +182,7 @@
 
     <!-- Latest report card -->
     <div id="latest-report-wrapper" style="display:none;">
-      <a id="latest-report-card" href="#" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
+      <a id="latest-report-card" href="reports/report_2026-12-21.html" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
           <div>
             <span id="latest-report-date" class="label" style="display:block; margin-bottom:10px;"></span>
@@ -566,6 +566,8 @@ function filterArchive() {
         <input type="email" class="form-input" placeholder="Email address" required>
         <button type="submit" class="btn btn-primary btn-lg">Join the PrudentSigma Note</button>
       </form>
+      <p style="margin-top:14px;font-family:DM Mono,monospace;font-size:0.76rem;color:var(--text-3);">Prefer an RSS reader? <a href="reports/feed.xml" style="color:#62B8AD;text-decoration:underline;">Subscribe via RSS Feed (reports/feed.xml)</a></p>
+      <div class="form-success" id="main-signup-success" style="margin-top:16px;"></div>
       <p class="newsletter-note" style="text-align:center; margin-top:16px;">No spam. No clickbait. Unsubscribe anytime.</p>
       <div class="form-success" id="signup-success" style="text-align:center; margin-top:16px;">You're in. First note arrives this week.</div>
     </div>
@@ -621,7 +623,7 @@ function filterArchive() {
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="newsletter.html">Financial News</a></li>
+          <li><a href="newsletter.html">Daily Brief</a></li>
           <li><a href="insights.html">Insights</a></li>
         </ul>
       </div>
@@ -645,9 +647,9 @@ function filterArchive() {
     <div class="footer-bottom">
       <p class="footer-bottom-copy">&copy; 2026 PrudentSigma. All rights reserved.</p>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Disclaimer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </div>
     </div>
   </div>
@@ -664,13 +666,7 @@ function filterArchive() {
   const nav = document.getElementById('main-nav');
   if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
 
-  const form = document.getElementById('main-signup-form');
-  const success = document.getElementById('signup-success');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    form.style.display = 'none';
-    if (success) success.classList.add('visible');
-  });
+  // Form submission handled by ps-forms.js
 </script>
 
 <script src="ps-ticker.js" defer></script>
