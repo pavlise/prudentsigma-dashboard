@@ -182,7 +182,7 @@
 
     <!-- Latest report card -->
     <div id="latest-report-wrapper" style="display:none;">
-      <a id="latest-report-card" href="reports/report_2026-12-21.html" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
+      <a data-latest-report-link id="latest-report-card" href="reports/report_2026-12-21.html" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
           <div>
             <span id="latest-report-date" class="label" style="display:block; margin-bottom:10px;"></span>
@@ -516,7 +516,7 @@ loadCalendar('today');
     reports.forEach(r => {
       const row = document.createElement('div');
       row.className = 'archive-row';
-      row.dataset.search = (r.display_date + ' ' + r.title).toLowerCase();
+      row.dataset.search = (r.date + ' ' + r.display_date + ' ' + r.title).toLowerCase();
       row.innerHTML = `
         <span class="archive-row-date">${r.display_date}</span>
         <span class="archive-row-title">${r.title}</span>
@@ -560,7 +560,7 @@ function filterArchive() {
     <div class="signup-inner reveal">
       <span class="label" style="display:block; text-align:center;">Join the note</span>
       <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(2rem,5vw,3.5rem); line-height:1.1; color:var(--text-1); margin-bottom:16px;">Start thinking more clearly about financial decisions.</h2>
-      <p class="body-text" style="text-align:center; max-width:440px; margin:0 auto;">Free to read. One issue per week. Unsubscribe at any time.</p>
+      <p class="body-text" style="text-align:center; max-width:440px; margin:0 auto;">Free to read. Published daily before the European open. Unsubscribe at any time.</p>
       <form class="signup-form" id="main-signup-form">
         <input type="text" class="form-input" placeholder="First name" required>
         <input type="email" class="form-input" placeholder="Email address" required>

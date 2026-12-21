@@ -80,4 +80,22 @@
       renderRegimeWidget(data);
     })
     .catch(() => {});
+
+  // Auto-update all "Today's Brief" links & date labels from reports/index.json
+  const latestLinks = document.querySelectorAll('[data-latest-report-link]');
+  const latestDates = document.querySelectorAll('[data-latest-report-date]');
+  if (latestLinks.length || latestDates.length) {
+    const idxUrl = src.replace(/latest\.json$/, 'index.json');
+    fetch(idxUrl)
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(idx => {
+        const newest = idx && idx.reports && idx.reports[0];
+        if (!newest || !newest.filename) return;
+        const prefix = src.includes('reports/') ? 'reports/' : '';
+        latestLinks.forEach(a => { a.setAttribute('href', prefix + newest.filename); });
+        latestDates.forEach(el => { el.textContent = newest.display_date || newest.date; });
+      })
+      .catch(() => {});
+  }
+
 })();
