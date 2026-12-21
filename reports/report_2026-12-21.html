@@ -108,6 +108,31 @@
     .report-nav-btn { font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: var(--gold-mid); text-decoration: none; }
     .report-nav-btn:hover { color: var(--gold-warm); }
     .read-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-mid)); z-index: 9999; width: 0%; }
+    .report-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .rpt-act-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-sm);
+      background: var(--navy-800); border: 1px solid var(--navy-600);
+      color: var(--text-2); font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; transition: border-color 150ms ease, color 150ms ease;
+    }
+    .rpt-act-btn:hover { border-color: var(--gold-mid); color: var(--gold-warm); }
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .nav, .ticker-bar, .footer, .back-link, .report-actions, .read-progress, .report-nav-btn { display: none !important; }
+      section.section { padding: 12px 0 !important; }
+      .report-wrapper { background: #ffffff !important; border: none !important; padding: 0 !important; }
+      .report-prose, .report-prose p, .report-prose li, .report-prose td { color: #1f2937 !important; }
+      .report-prose h2, .display { color: #0f172a !important; border-color: #d1d5db !important; }
+      .report-prose thead th { background: #f3f4f6 !important; color: #111827 !important; border-bottom: 2px solid #9ca3af !important; }
+      .report-prose tbody td:first-child, .report-prose thead th:first-child { position: static !important; background: transparent !important; color: #111827 !important; }
+      .table-scroll { overflow: visible !important; border: 1px solid #d1d5db !important; background: #ffffff !important; break-inside: avoid; }
+      .trade-card, .viz-panel, .kpi-card { background: #f9fafb !important; border: 1px solid #d1d5db !important; color: #111827 !important; break-inside: avoid; page-break-inside: avoid; }
+      .trade-asset, .trade-v, .kpi-price, .fred-val { color: #111827 !important; }
+      .val-pos { color: #0f766e !important; }
+      .val-neg { color: #b91c1c !important; }
+    }
     @media (max-width: 720px) {
       .report-wrapper { padding: 20px 16px; }
       .trade-cards-grid { grid-template-columns: 1fr; }
@@ -172,6 +197,12 @@
       <span class="report-meta-badge" id="meta-regime-badge">Regime: —</span>
       <span class="report-meta-badge">8 min read</span>
       <span class="report-meta-badge">Source: PrudentSigma Research</span>
+    </div>
+
+    <div class="report-actions">
+      <button type="button" class="rpt-act-btn" onclick="window.print()">&#9113; Print / Save PDF</button>
+      <button type="button" class="rpt-act-btn" id="ps-copy-link">&#128279; Copy Link</button>
+      <a class="rpt-act-btn" id="ps-share-x" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=PrudentSigma%20Daily%20Market%20Report%20(December 21, 2026)&amp;url=https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-12-21.html">&#120143; Share on X</a>
     </div>
 
     <div id="ps-kpi-strip" class="kpi-strip" style="display:none;"></div>
@@ -525,6 +556,16 @@ Tech is carrying the rally. XLK gained 10.3% in five days and is the only one of
     if (bar && sh > 0) bar.style.width = (st / sh * 100) + '%';
   }, { passive: true });
   if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
+  const copyBtn = document.getElementById('ps-copy-link');
+  if (copyBtn) copyBtn.addEventListener('click', () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const orig = copyBtn.innerHTML;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.innerHTML = orig; }, 1800);
+      });
+    }
+  });
 
   function fmtPx(v, name) {
     if (v === null || v === undefined) return '—';
