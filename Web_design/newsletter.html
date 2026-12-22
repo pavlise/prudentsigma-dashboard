@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Financial News — π²</title>
-  <meta name="description" content="The π² Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
+  <title>Daily Brief — PrudentSigma</title>
+  <link rel="alternate" type="application/rss+xml" title="PrudentSigma Daily Brief" href="reports/feed.xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta name="description" content="The PrudentSigma Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="π²">
-  <meta property="og:title" content="Financial News — π²">
-  <meta property="og:description" content="The π² Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
+  <meta property="og:site_name" content="PrudentSigma">
+  <meta property="og:title" content="Financial News — PrudentSigma">
+  <meta property="og:description" content="The PrudentSigma Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
   <meta property="og:url" content="https://pavlise.github.io/prudentsigma-dashboard/newsletter.html">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Financial News — π²">
-  <meta name="twitter:description" content="The π² Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
+  <meta name="twitter:title" content="Financial News — PrudentSigma">
+  <meta name="twitter:description" content="The PrudentSigma Note: a weekly letter on markets, risk, capital allocation, and financial judgment.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -119,8 +122,8 @@
   <div class="container">
     <a href="index.html" class="nav-logo">
       <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#nsl-nfg)" stroke-width="1.5" fill="none"/>
-        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#nsl-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="56" stroke="url(#nsl-nfg)" stroke-width="1.5" opacity="0.5"/>
+        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#nsl-nsg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <defs>
           <linearGradient id="nsl-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
@@ -133,15 +136,14 @@
           </linearGradient>
         </defs>
       </svg>
-      π²
+      PrudentSigma
     </a>
     <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="newsletter.html" class="active">Financial News</a>
-      <a href="consulting.html">Consulting</a>
-      <a href="insights.html">Insights</a>
+      <a href="newsletter.html" class="active">Daily Brief</a>
       <a href="company-research.html">Research</a>
       <a href="tools.html">Tools</a>
+      <a href="consulting.html">Consulting</a>
+      <a href="about.html">About</a>
     </div>
     <div class="nav-cta">
       <a href="contact.html" class="btn btn-primary">Book a Call</a>
@@ -153,38 +155,15 @@
 </nav>
 
 <!-- TICKER BAR -->
-<div class="ticker-bar">
-  <div class="tradingview-widget-container" style="height:100%;width:100%;">
-    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:SPX", "title": "S&P 500"},
-        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
-        {"description": "DXY", "proName": "TVC:DXY"},
-        {"description": "Gold", "proName": "TVC:GOLD"},
-        {"description": "Silver", "proName": "TVC:SILVER"},
-        {"description": "WTI Crude", "proName": "TVC:USOIL"},
-        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
-        {"description": "EUR/USD", "proName": "FX:EURUSD"},
-        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
-        {"description": "USD/JPY", "proName": "FX:USDJPY"}
-      ],
-      "showSymbolLogo": false,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "dark",
-      "locale": "en"
-    }
-    </script>
-  </div>
+<div class="ticker-bar ps-ticker-bar" data-ticker-src="reports/latest.json">
+  <div class="ps-ticker-track" id="ps-ticker-track"></div>
 </div>
 
 <!-- PAGE HERO -->
 <section class="page-hero">
   <div class="container">
-    <span class="label anim-1">The π² Note</span>
-    <h1 class="display anim-2" style="max-width:700px;">A weekly letter on financial judgment.</h1>
+    <span class="label anim-1">The PrudentSigma Note</span>
+    <h1 class="display anim-2" style="max-width:700px;">Institutional Daily Market Intelligence.</h1>
     <p class="subtitle anim-3" style="max-width:560px; margin-top:24px;">Markets. Risk. Capital allocation. Practical thinking for serious people. No noise, no hype, no fake certainty.</p>
   </div>
 </section>
@@ -196,14 +175,14 @@
       <div>
         <span class="label">Market Intelligence</span>
         <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(1.5rem,2.5vw,2.25rem); line-height:1.15; letter-spacing:-0.01em; color:var(--text-1); margin-top:8px; margin-bottom:8px;">Daily Market Intelligence</h2>
-        <p class="body-text" style="max-width:520px;">Every trading day, π² publishes a full market report — macro analysis, technical snapshot, investment ideas, and sector rotation intelligence.</p>
+        <p class="body-text" style="max-width:520px;">Every trading day, PrudentSigma publishes a full market report — macro analysis, technical snapshot, investment ideas, and sector rotation intelligence.</p>
       </div>
       <a href="#daily-reports" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold-mid); letter-spacing:0.08em; text-decoration:none; flex-shrink:0;">View All Reports ↓</a>
     </div>
 
     <!-- Latest report card -->
     <div id="latest-report-wrapper" style="display:none;">
-      <a id="latest-report-card" href="#" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
+      <a data-latest-report-link id="latest-report-card" href="reports/report_2026-12-21.html" class="card reveal" style="display:block; text-decoration:none; border:1px solid rgba(197,146,58,0.2); transition:border-color 250ms ease;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
           <div>
             <span id="latest-report-date" class="label" style="display:block; margin-bottom:10px;"></span>
@@ -221,6 +200,13 @@
 </section>
 
 <hr class="rule">
+<!-- LIVE MARKET REGIME & TOP MOVERS -->
+<section class="section" style="padding-top:48px; padding-bottom:24px;">
+  <div class="container">
+    <div id="ps-regime-dashboard" style="display:none;"></div>
+  </div>
+</section>
+
 
 <!-- BENEFITS -->
 <section class="section">
@@ -430,7 +416,7 @@ loadCalendar('today');
     <div class="reveal" style="margin-bottom:48px;">
       <span class="label">Report Archive</span>
       <h2 class="title">All Market Reports</h2>
-      <p class="body-text" style="max-width:560px; margin-top:16px;">The complete archive of daily market intelligence — every report published by π².</p>
+      <p class="body-text" style="max-width:560px; margin-top:16px;">The complete archive of daily market intelligence — every report published by PrudentSigma.</p>
     </div>
 
     <!-- Search filter -->
@@ -530,7 +516,7 @@ loadCalendar('today');
     reports.forEach(r => {
       const row = document.createElement('div');
       row.className = 'archive-row';
-      row.dataset.search = (r.display_date + ' ' + r.title).toLowerCase();
+      row.dataset.search = (r.date + ' ' + r.display_date + ' ' + r.title).toLowerCase();
       row.innerHTML = `
         <span class="archive-row-date">${r.display_date}</span>
         <span class="archive-row-title">${r.title}</span>
@@ -574,12 +560,14 @@ function filterArchive() {
     <div class="signup-inner reveal">
       <span class="label" style="display:block; text-align:center;">Join the note</span>
       <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(2rem,5vw,3.5rem); line-height:1.1; color:var(--text-1); margin-bottom:16px;">Start thinking more clearly about financial decisions.</h2>
-      <p class="body-text" style="text-align:center; max-width:440px; margin:0 auto;">Free to read. One issue per week. Unsubscribe at any time.</p>
+      <p class="body-text" style="text-align:center; max-width:440px; margin:0 auto;">Free to read. Published daily before the European open. Unsubscribe at any time.</p>
       <form class="signup-form" id="main-signup-form">
         <input type="text" class="form-input" placeholder="First name" required>
         <input type="email" class="form-input" placeholder="Email address" required>
-        <button type="submit" class="btn btn-primary btn-lg">Join the π² Note</button>
+        <button type="submit" class="btn btn-primary btn-lg">Join the PrudentSigma Note</button>
       </form>
+      <p style="margin-top:14px;font-family:DM Mono,monospace;font-size:0.76rem;color:var(--text-3);">Prefer an RSS reader? <a href="reports/feed.xml" style="color:#62B8AD;text-decoration:underline;">Subscribe via RSS Feed (reports/feed.xml)</a></p>
+      <div class="form-success" id="main-signup-success" style="margin-top:16px;"></div>
       <p class="newsletter-note" style="text-align:center; margin-top:16px;">No spam. No clickbait. Unsubscribe anytime.</p>
       <div class="form-success" id="signup-success" style="text-align:center; margin-top:16px;">You're in. First note arrives this week.</div>
     </div>
@@ -616,7 +604,8 @@ function filterArchive() {
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
-            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#nsl-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="56" stroke="url(#nsl-ffg)" stroke-width="1.5" opacity="0.45"/>
+            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#nsl-ffg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="nsl-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
@@ -625,7 +614,7 @@ function filterArchive() {
               </linearGradient>
             </defs>
           </svg>
-          π²
+          PrudentSigma
         </div>
         <p class="footer-tagline">A finance and decision-intelligence platform for serious people.</p>
       </div>
@@ -634,7 +623,7 @@ function filterArchive() {
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="newsletter.html">Financial News</a></li>
+          <li><a href="newsletter.html">Daily Brief</a></li>
           <li><a href="insights.html">Insights</a></li>
         </ul>
       </div>
@@ -656,11 +645,11 @@ function filterArchive() {
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-bottom-copy">&copy; 2026 π². All rights reserved.</p>
+      <p class="footer-bottom-copy">&copy; 2026 PrudentSigma. All rights reserved.</p>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Disclaimer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </div>
     </div>
   </div>
@@ -677,14 +666,9 @@ function filterArchive() {
   const nav = document.getElementById('main-nav');
   if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
 
-  const form = document.getElementById('main-signup-form');
-  const success = document.getElementById('signup-success');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    form.style.display = 'none';
-    if (success) success.classList.add('visible');
-  });
+  // Form submission handled by ps-forms.js
 </script>
 
+<script src="ps-ticker.js" defer></script>
 </body>
 </html>

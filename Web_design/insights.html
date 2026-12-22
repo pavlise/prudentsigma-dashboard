@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Insights — π²</title>
-  <meta name="description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from π².">
+  <title>Insights — PrudentSigma</title>
+  <link rel="alternate" type="application/rss+xml" title="PrudentSigma Daily Brief" href="reports/feed.xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta name="description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from PrudentSigma.">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="π²">
-  <meta property="og:title" content="Insights — π²">
-  <meta property="og:description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from π².">
+  <meta property="og:site_name" content="PrudentSigma">
+  <meta property="og:title" content="Insights — PrudentSigma">
+  <meta property="og:description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from PrudentSigma.">
   <meta property="og:url" content="https://pavlise.github.io/prudentsigma-dashboard/insights.html">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Insights — π²">
-  <meta name="twitter:description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from π².">
+  <meta name="twitter:title" content="Insights — PrudentSigma">
+  <meta name="twitter:description" content="Frameworks, market thinking, and financial judgment. Essays and analysis from PrudentSigma.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -85,8 +88,8 @@
   <div class="container">
     <a href="index.html" class="nav-logo">
       <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#ins-nfg)" stroke-width="1.5" fill="none"/>
-        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#ins-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="56" stroke="url(#ins-nfg)" stroke-width="1.5" opacity="0.5"/>
+        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#ins-nsg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <defs>
           <linearGradient id="ins-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
@@ -99,15 +102,14 @@
           </linearGradient>
         </defs>
       </svg>
-      π²
+      PrudentSigma
     </a>
     <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="newsletter.html">Financial News</a>
-      <a href="consulting.html">Consulting</a>
-      <a href="insights.html" class="active">Insights</a>
+      <a href="newsletter.html">Daily Brief</a>
       <a href="company-research.html">Research</a>
       <a href="tools.html">Tools</a>
+      <a href="consulting.html">Consulting</a>
+      <a href="about.html">About</a>
     </div>
     <div class="nav-cta">
       <a href="contact.html" class="btn btn-primary">Book a Call</a>
@@ -119,31 +121,8 @@
 </nav>
 
 <!-- TICKER BAR -->
-<div class="ticker-bar">
-  <div class="tradingview-widget-container" style="height:100%;width:100%;">
-    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:SPX", "title": "S&P 500"},
-        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
-        {"description": "DXY", "proName": "TVC:DXY"},
-        {"description": "Gold", "proName": "TVC:GOLD"},
-        {"description": "Silver", "proName": "TVC:SILVER"},
-        {"description": "WTI Crude", "proName": "TVC:USOIL"},
-        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
-        {"description": "EUR/USD", "proName": "FX:EURUSD"},
-        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
-        {"description": "USD/JPY", "proName": "FX:USDJPY"}
-      ],
-      "showSymbolLogo": false,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "dark",
-      "locale": "en"
-    }
-    </script>
-  </div>
+<div class="ticker-bar ps-ticker-bar" data-ticker-src="reports/latest.json">
+  <div class="ps-ticker-track" id="ps-ticker-track"></div>
 </div>
 
 <!-- PAGE HERO -->
@@ -161,18 +140,18 @@
     <div class="reveal">
       <span class="label" style="margin-bottom:24px;">Featured</span>
     </div>
-    <a href="#" class="featured-article reveal" style="display:block; text-decoration:none;">
+    <a data-latest-report-link href="reports/report_2026-12-21.html" class="featured-article reveal" style="display:block; text-decoration:none;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <span class="badge badge-gold">Risk</span>
-        <span style="font-family:'DM Mono',monospace; font-size:0.6875rem; color:var(--text-3);">January 2025</span>
-        <span style="font-family:'DM Mono',monospace; font-size:0.6875rem; color:var(--text-3);">7 min read</span>
+        <span class="badge badge-gold">Daily Brief</span>
+        <span style="font-family:'DM Mono',monospace; font-size:0.6875rem; color:var(--text-3);">Updated Daily</span>
+        <span style="font-family:'DM Mono',monospace; font-size:0.6875rem; color:var(--text-3);">5 min read</span>
       </div>
-      <h2 class="featured-title">Why Risk Comes Before Return</h2>
-      <p class="body-text" style="max-width:760px; margin-bottom:32px;">
-        The most persistent error in investing is not picking the wrong stock. It is structuring decisions around the best case rather than the worst. Every serious framework for financial decision-making begins with a clear-eyed assessment of downside, not upside. Understanding asymmetric outcomes is the foundation of durable edge. Most investors never internalize this — and it costs them for decades.
+      <h2 class="featured-title">PrudentSigma Daily Market Brief — Latest Edition</h2>
+      <p class="body-text" style="max-width:760px; margin-bottom:28px;">
+        Our flagship daily institutional brief published before the European open: live macro regime assessment, FRED Treasury &amp; high-yield credit spreads, 8-sector rotation charts, 30-day cross-asset correlation heatmap, economic calendar, and risk-defined investment ideas.
       </p>
       <div style="display:flex; align-items:center; gap:8px; color:var(--gold-mid); font-size:0.8125rem; font-weight:400; letter-spacing:0.06em; text-transform:uppercase;">
-        Read this essay <span style="display:inline-block; transition:transform 0.2s ease;">&#8594;</span>
+        Read today&rsquo;s brief <span>&#8594;</span>
       </div>
     </a>
   </div>
@@ -181,96 +160,88 @@
 <!-- ALL ARTICLES -->
 <section class="section">
   <div class="container">
-    <div class="reveal" style="margin-bottom:32px;">
-      <span class="label">All insights</span>
-      <div class="filter-bar" style="margin-top:16px;">
-        <button class="filter-btn active">All</button>
-        <button class="filter-btn">Risk</button>
-        <button class="filter-btn">Markets</button>
-        <button class="filter-btn">Wealth</button>
-        <button class="filter-btn">Industry</button>
-        <button class="filter-btn">Frameworks</button>
+        <div class="reveal" style="margin-bottom:32px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px;">
+        <span class="label">Research, Briefs &amp; Tools</span>
+        <span id="insights-count" style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--text-3);">Showing 7 items</span>
+      </div>
+      <div class="filter-bar" style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="markets">Markets</button>
+        <button type="button" class="filter-btn" data-filter="research">Research</button>
+        <button type="button" class="filter-btn" data-filter="risk">Risk</button>
+        <button type="button" class="filter-btn" data-filter="tools">Tools</button>
       </div>
     </div>
-    <div class="grid-3">
+    <div class="grid-3" id="insights-grid">
 
-      <a href="#" class="article-card reveal">
+      <a data-latest-report-link href="reports/report_2026-12-21.html" class="article-card reveal" data-category="markets">
+        <div><span class="badge badge-gold">Markets</span></div>
+        <div class="article-card-title">Daily Market Brief — December 21, 2026</div>
+        <p class="article-card-excerpt">Macro regime, central bank policy shifts, Strait of Hormuz energy risk, FRED 2s10s &amp; HY credit spreads, sector rotation, and 5 ranked trade ideas.</p>
+        <div class="article-card-meta">
+          <span class="article-card-date" data-latest-report-date>Dec 21, 2026</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
+        </div>
+      </a>
+
+      <a href="newsletter.html" class="article-card reveal" data-category="markets">
+        <div><span class="badge badge-gold">Markets</span></div>
+        <div class="article-card-title">Daily Market Intelligence Archive (70+ Editions)</div>
+        <p class="article-card-excerpt">Browse the full historical archive of PrudentSigma Daily Briefs alongside the live Market Regime dashboard and economic calendar.</p>
+        <div class="article-card-meta">
+          <span class="article-card-date">Archive</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Browse &#8594;</span>
+        </div>
+      </a>
+
+      <a href="research-reports/ORCL_2026-04-13.html" class="article-card reveal" data-category="research">
+        <div><span class="badge badge-muted">Research</span></div>
+        <div class="article-card-title">Oracle Corporation (ORCL) — DCF Valuation</div>
+        <p class="article-card-excerpt">Oracle trades at a 35% premium to FCF-based DCF fair value of $102, pricing in aggressive AI cloud monetisation optionality.</p>
+        <div class="article-card-meta">
+          <span class="article-card-date">DCF Valuation</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Read Report &#8594;</span>
+        </div>
+      </a>
+
+      <a href="research-reports/NKE_2026-04-13.html" class="article-card reveal" data-category="research">
+        <div><span class="badge badge-muted">Research</span></div>
+        <div class="article-card-title">Nike, Inc. (NKE) — Deep Dive &amp; DCF Valuation</div>
+        <p class="article-card-excerpt">Nike trades 47% below DCF fair value of $63 as tariffs and China headwinds mask a structural turnaround under CEO Elliott Hill.</p>
+        <div class="article-card-meta">
+          <span class="article-card-date">Deep Dive</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Read Report &#8594;</span>
+        </div>
+      </a>
+
+      <a href="research-reports/VOW3_2026-04-13.html" class="article-card reveal" data-category="research">
+        <div><span class="badge badge-muted">Research</span></div>
+        <div class="article-card-title">Volkswagen AG (VOW3) — Deep Dive &amp; Valuation</div>
+        <p class="article-card-excerpt">Trading at 4–6x P/E with €34B automotive net cash and a 6% dividend yield, pricing in near-total restructuring failure.</p>
+        <div class="article-card-meta">
+          <span class="article-card-date">Deep Dive</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Read Report &#8594;</span>
+        </div>
+      </a>
+
+      <a href="monte-carlo.html" class="article-card reveal" data-category="risk">
         <div><span class="badge badge-gold">Risk</span></div>
-        <div class="article-card-title">Why Risk Comes Before Return</div>
-        <p class="article-card-excerpt">The most persistent error in investing is structuring decisions around the best case rather than the worst. Understanding asymmetric outcomes changes everything about how you deploy capital.</p>
+        <div class="article-card-title">Monte Carlo Risk &amp; Hedging Strategy Simulator</div>
+        <p class="article-card-excerpt">Simulate multi-path return distributions, max drawdowns, and hedging outcomes for your trading book with Chart.js visuals.</p>
         <div class="article-card-meta">
-          <span class="article-card-date">Jan 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
+          <span class="article-card-date">Simulator</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Launch &#8594;</span>
         </div>
       </a>
 
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-muted">Frameworks</span></div>
-        <div class="article-card-title">Most Financial Decisions Fail Before the First Number Is Calculated</div>
-        <p class="article-card-excerpt">The failure usually happens in the framing, not the arithmetic. How you define a financial decision determines the quality of the outcome before any analysis begins.</p>
+      <a href="tools.html" class="article-card reveal" data-category="tools">
+        <div><span class="badge badge-muted">Tools</span></div>
+        <div class="article-card-title">Position Sizing, Risk/Reward &amp; Compounding Suite</div>
+        <p class="article-card-excerpt">Institutional risk sizing calculators with visual Stop→Entry→Target payoff bars and interactive Chart.js compounding curves.</p>
         <div class="article-card-meta">
-          <span class="article-card-date">Jan 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-muted">Wealth</span></div>
-        <div class="article-card-title">Capital Allocation When You're Not Rich Enough to Be Careless</div>
-        <p class="article-card-excerpt">Most capital allocation frameworks assume either extreme wealth or extreme simplicity. This one addresses the difficult middle: serious money, real stakes, no room for careless decisions.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Feb 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-teal">Industry</span></div>
-        <div class="article-card-title">Best Execution Explained Without the Nonsense</div>
-        <p class="article-card-excerpt">Best execution is a regulatory obligation most firms treat as a compliance box. Understanding what it actually means — and when brokers fail to deliver it — is essential for anyone in or around markets.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Feb 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-muted">Markets</span></div>
-        <div class="article-card-title">The Difference Between Information and Judgment in Markets</div>
-        <p class="article-card-excerpt">Having access to data is not the same as knowing what to do with it. In markets, most people drown in information while starving for judgment. The edge lives in the filter, not the feed.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Mar 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-gold">Risk</span></div>
-        <div class="article-card-title">How Serious Investors Avoid Self-Destruction</div>
-        <p class="article-card-excerpt">The most common way serious investors lose money is not through a bad trade. It is through a systematic failure of process under emotional pressure. The antidote is structural, not psychological.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Mar 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-teal">Industry</span></div>
-        <div class="article-card-title">What Retail Traders Don't Understand About Brokers</div>
-        <p class="article-card-excerpt">The broker relationship is rarely what it appears. Understanding business models, execution routing, spread construction, and conflicts of interest is essential for anyone serious about markets.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Apr 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
-        </div>
-      </a>
-
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-muted">Frameworks</span></div>
-        <div class="article-card-title">A Practical Framework for Deploying Excess Cash</div>
-        <p class="article-card-excerpt">Sitting on idle cash is a decision with a real cost. So is deploying it badly. This framework gives structure to one of the most common questions serious investors face: when, where, and how much.</p>
-        <div class="article-card-meta">
-          <span class="article-card-date">Apr 2025</span>
-          <span style="font-size:0.75rem; color:var(--gold-mid);">Read &#8594;</span>
+          <span class="article-card-date">Calculators</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Open Tools &#8594;</span>
         </div>
       </a>
 
@@ -283,7 +254,7 @@
   <div class="container">
     <div class="grid-2-col">
       <div class="reveal">
-        <span class="label">The π² Note</span>
+        <span class="label">The PrudentSigma Note</span>
         <h2 class="title">Get insights delivered weekly.</h2>
         <p class="body-text" style="margin-top:16px; max-width:420px;">New essays, frameworks, and market thinking sent directly to your inbox. One issue per week, no filler.</p>
       </div>
@@ -306,7 +277,8 @@
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
-            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#ins-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="56" stroke="url(#ins-ffg)" stroke-width="1.5" opacity="0.45"/>
+            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#ins-ffg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="ins-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
@@ -315,7 +287,7 @@
               </linearGradient>
             </defs>
           </svg>
-          π²
+          PrudentSigma
         </div>
         <p class="footer-tagline">A finance and decision-intelligence platform for serious people.</p>
       </div>
@@ -324,7 +296,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="newsletter.html">Financial News</a></li>
+          <li><a href="newsletter.html">Daily Brief</a></li>
           <li><a href="insights.html">Insights</a></li>
         </ul>
       </div>
@@ -346,11 +318,11 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-bottom-copy">&copy; 2026 π². All rights reserved.</p>
+      <p class="footer-bottom-copy">&copy; 2026 PrudentSigma. All rights reserved.</p>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Disclaimer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </div>
     </div>
   </div>
@@ -367,22 +339,28 @@
   const nav = document.getElementById('main-nav');
   if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
 
-  // Filter buttons (UI only — no actual filtering in static version)
-  document.querySelectorAll('.filter-btn').forEach(btn => {
+  // Real category filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#insights-grid .article-card');
+  const countEl = document.getElementById('insights-count');
+  filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      const cat = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      let shown = 0;
+      cards.forEach(card => {
+        const match = (cat === 'all') || (card.getAttribute('data-category') === cat);
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = 'Showing ' + shown + (shown === 1 ? ' item' : ' items');
     });
   });
 
-  const form = document.getElementById('newsletter-form');
-  const success = document.getElementById('newsletter-success');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    form.style.display = 'none';
-    if (success) success.classList.add('visible');
-  });
+  // Form submission handled by ps-forms.js
 </script>
 
+<script src="ps-ticker.js" defer></script>
 </body>
 </html>

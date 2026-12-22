@@ -48,3 +48,6 @@ email_config.py
 # File inventories of personal/work folders — local only
 scripts/inventory.json
 scripts/duplicates.json
+
+# Generated daily outputs (published to gh-pages only)
+reports/

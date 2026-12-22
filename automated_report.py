@@ -9,10 +9,15 @@ from datetime import datetime
 
 import market_data_fetcher
 import publish_to_web
-from email_config import EMAIL_SENDER, EMAIL_APP_PASSWORD, EMAIL_RECIPIENTS
+try:
+    from email_config import EMAIL_SENDER, EMAIL_APP_PASSWORD, EMAIL_RECIPIENTS
+except ImportError:
+    EMAIL_SENDER, EMAIL_APP_PASSWORD, EMAIL_RECIPIENTS = None, None, []
 
 # Configuration
-PROJECT_DIR = r"C:\Users\Pavlos Elpidorou\Documents\AI_Project"
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+import shutil as _sh
+CLAUDE_BIN = _sh.which("claude") or os.path.expanduser("~/.local/bin/claude")
 REPORTS_DIR = os.path.join(PROJECT_DIR, "reports")
 PROMPT_FILE = os.path.join(PROJECT_DIR, "daily_market_report", "docs", "DAILY_MARKET_REPORT_PROMPT.md")
 
@@ -20,6 +25,10 @@ PROMPT_FILE = os.path.join(PROJECT_DIR, "daily_market_report", "docs", "DAILY_MA
 def send_report_email(report_file, today):
     """Send the report as email with .md attachment."""
     log_file = os.path.join(REPORTS_DIR, "generation.log")
+    if not EMAIL_SENDER:
+        with open(log_file, "a", encoding="utf-8") as lf:
+            lf.write(f"[{datetime.now()}] Email skipped: no email_config.py\n")
+        return
     try:
         with open(report_file, "r", encoding="utf-8") as f:
             report_text = f.read()
@@ -98,14 +107,25 @@ def generate_report():
         return None
 
     prompt_with_date = prompt_template.replace("{{TODAY_DATE}}", today)
-    final_prompt = data_block + "\n\n---\n\n" + prompt_with_date
+    news_brief_block = ""
+    news_brief_path = os.path.join(REPORTS_DIR, f"news_brief_{today}.md")
+    if os.path.exists(news_brief_path):
+        try:
+            with open(news_brief_path, "r", encoding="utf-8") as nf:
+                nb_text = nf.read().strip()
+            if nb_text:
+                news_brief_block = ("\n\n========================================================================\n  PRE-FETCHED MACRO NEWS & ECONOMIC CALENDAR\n========================================================================\n\n" + nb_text)
+                print(f"[2/4] Loaded pre-fetched macro news brief ({len(nb_text)} chars)")
+        except Exception as ne:
+            print(f"[2/4] News brief read warning: {ne}")
+    final_prompt = data_block + news_brief_block + "\n\n---\n\n" + prompt_with_date
     print(f"[2/4] Final prompt: {len(final_prompt)} chars")
 
     # Step 3: Generate with Claude
     print("[3/4] Generating report with Claude...")
     try:
         result = subprocess.run(
-            ["claude", "--print", "--no-session-persistence"],
+            [CLAUDE_BIN, "--print", "--no-session-persistence", "--allowedTools", "WebSearch,WebFetch"],
             input=final_prompt,
             capture_output=True,
             text=True,

@@ -439,7 +439,7 @@ def get_earnings_results_block():
 
 # ── Main Data Block Builder ────────────────────────────────────────────────────
 
-def build_data_block(data):
+def build_data_block(data, fred_data=None):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out = []
 
@@ -691,11 +691,247 @@ def build_data_block(data):
     else:
         out.append("  Earnings data unavailable")
 
+    # ── 12. FRED Macro Rates & Credit Spreads ──
+    out.append("\n### 12. US MACRO RATES, YIELD CURVE & CREDIT SPREADS (FRED)\n")
+    if fred_data is None:
+        fred_data = fetch_fred_data()
+    if any(fred_data.get(k) is not None for k in ("dgs2", "dgs10", "spread_2s10s", "hy_oas", "cpi_yoy")):
+        if fred_data.get("dgs2") is not None:
+            out.append(f"  US 2Y Treasury Yield (DGS2): {fred_data['dgs2']:.2f}% (as of {fred_data['as_of'].get('dgs2', '')})")
+        if fred_data.get("dgs10") is not None:
+            out.append(f"  US 10Y Treasury Yield (DGS10): {fred_data['dgs10']:.2f}% (as of {fred_data['as_of'].get('dgs10', '')})")
+        if fred_data.get("spread_2s10s") is not None:
+            curve_lbl = "Normal (positive slope)" if fred_data["spread_2s10s"] >= 0 else "Inverted"
+            out.append(f"  2s10s Yield Curve Spread (T10Y2Y): {fred_data['spread_2s10s']:+.2f}% — {curve_lbl}")
+        if fred_data.get("hy_oas") is not None:
+            out.append(f"  US High Yield Credit OAS (BAMLH0A0HYM2): {fred_data['hy_oas']:.2f}% ({int(round(fred_data['hy_oas']*100))} bps, as of {fred_data['as_of'].get('hy_oas', '')})")
+        if fred_data.get("cpi_yoy") is not None:
+            out.append(f"  US CPI YoY (CPIAUCSL): {fred_data['cpi_yoy']:.2f}% (index {fred_data.get('cpi_latest')}, as of {fred_data['as_of'].get('cpi', '')})")
+    else:
+        out.append("  FRED macro series temporarily unavailable")
+
     out.append("\n" + "=" * 72)
     out.append("  END PRE-FETCHED DATA")
     out.append("=" * 72 + "\n")
 
     return "\n".join(out)
+
+
+
+# ── FRED Public CSV Macro Data (no API key required) ──────────────────────────
+
+def _fetch_fred_series(series_id, session=None, timeout=12):
+    import time
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    text = ""
+    for attempt in range(2):
+        try:
+            if session is not None:
+                resp = session.get(url, timeout=timeout)
+                head = resp.text[:80].lower()
+                if resp.status_code == 200 and ("observation_date" in head or "date," in head):
+                    text = resp.text
+                    break
+            else:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    text = r.read().decode("utf-8", errors="replace")
+                    break
+        except Exception:
+            pass
+        time.sleep(1.2)
+    rows = []
+    for line in text.splitlines()[1:]:
+        parts = line.strip().split(",")
+        if len(parts) == 2 and parts[1] not in ("", "."):
+            try:
+                rows.append((parts[0], float(parts[1])))
+            except ValueError:
+                pass
+    return rows
+
+def fetch_fred_data():
+    import time
+    out = {"dgs2": None, "dgs10": None, "spread_2s10s": None, "hy_oas": None, "cpi_latest": None, "cpi_yoy": None, "as_of": {}}
+    session = None
+    try:
+        from curl_cffi import requests as c_req
+        session = c_req.Session(impersonate="chrome")
+    except Exception:
+        pass
+    for sid, key in [("DGS2", "dgs2"), ("DGS10", "dgs10"), ("T10Y2Y", "spread_2s10s"), ("BAMLH0A0HYM2", "hy_oas")]:
+        try:
+            rows = _fetch_fred_series(sid, session=session)
+            if rows:
+                d, v = rows[-1]
+                out[key] = round(v, 2)
+                out["as_of"][key] = d
+        except Exception:
+            pass
+        time.sleep(0.8)
+    if out["spread_2s10s"] is None and out["dgs10"] is not None and out["dgs2"] is not None:
+        out["spread_2s10s"] = round(out["dgs10"] - out["dgs2"], 2)
+        out["as_of"]["spread_2s10s"] = out["as_of"].get("dgs10") or out["as_of"].get("dgs2", "")
+    try:
+        cpi_rows = _fetch_fred_series("CPIAUCSL", session=session)
+        if cpi_rows:
+            d_last, v_last = cpi_rows[-1]
+            out["cpi_latest"] = round(v_last, 2)
+            out["as_of"]["cpi"] = d_last
+            if len(cpi_rows) >= 13 and cpi_rows[-13][1] > 0:
+                out["cpi_yoy"] = round(((v_last / cpi_rows[-13][1]) - 1.0) * 100.0, 2)
+    except Exception:
+        pass
+    return out
+
+
+def _safe_num(val, digits=2):
+    if val is None:
+        return None
+    try:
+        f = float(val)
+        if np.isnan(f) or np.isinf(f):
+            return None
+        return round(f, digits)
+    except Exception:
+        return None
+
+def get_options_structured():
+    res = {"spy_pc_ratio": None, "qqq_pc_ratio": None, "vix": None, "vix3m": None, "vix_term_structure": None}
+    for key, ticker_str in [("spy_pc_ratio", "SPY"), ("qqq_pc_ratio", "QQQ")]:
+        try:
+            t = yf.Ticker(ticker_str)
+            exps = t.options
+            if not exps: continue
+            chain = t.option_chain(exps[0])
+            put_vol = chain.puts["volume"].fillna(0).sum()
+            call_vol = chain.calls["volume"].fillna(0).sum()
+            if call_vol > 0: res[key] = _safe_num(put_vol / call_vol, 2)
+        except Exception:
+            pass
+    try:
+        for key, sym in [("vix", "^VIX"), ("vix3m", "^VIX3M")]:
+            info = yf.Ticker(sym).fast_info
+            if hasattr(info, "last_price") and info.last_price:
+                res[key] = _safe_num(info.last_price, 2)
+        if res["vix"] is not None and res["vix3m"] is not None:
+            res["vix_term_structure"] = "BACKWARDATION" if res["vix"] > res["vix3m"] else "CONTANGO"
+    except Exception:
+        pass
+    return res
+
+def export_structured_json(data, fred_data=None, output_dir=None, date_str=None):
+    if output_dir is None:
+        output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reports")
+    os.makedirs(output_dir, exist_ok=True)
+    if date_str is None:
+        date_str = datetime.now().strftime("%Y-%m-%d")
+    if fred_data is None:
+        fred_data = fetch_fred_data()
+    core_assets = []
+    spx_vs_50 = spx_vs_200 = vix_last = None
+    for name, ticker in CORE_ASSETS.items():
+        s = get_close(data, ticker)
+        if s is None or len(s) < 5: continue
+        price = float(s.iloc[-1])
+        sma20 = float(s.rolling(20).mean().iloc[-1]) if len(s) >= 20 else None
+        sma50 = float(s.rolling(50).mean().iloc[-1]) if len(s) >= 50 else None
+        sma200 = float(s.rolling(200).mean().iloc[-1]) if len(s) >= 200 else None
+        d20 = ((price / sma20) - 1) * 100 if sma20 else None
+        d50 = ((price / sma50) - 1) * 100 if sma50 else None
+        d200 = ((price / sma200) - 1) * 100 if sma200 else None
+        if name == "SPX": spx_vs_50, spx_vs_200 = d50, d200
+        if name == "VIX": vix_last = price
+        try: rsi_val = calc_rsi(s)
+        except Exception: rsi_val = None
+        spark = [x for x in (_safe_num(v, 4) for v in s.tail(20).tolist()) if x is not None]
+        core_assets.append({
+            "symbol": ticker, "name": name,
+            "price": _safe_num(price, 3 if price < 100 else 2),
+            "change_1d": _safe_num(pct_chg(s, 1), 2),
+            "change_5d": _safe_num(pct_chg(s, 5), 2),
+            "change_1m": _safe_num(pct_chg(s, 21), 2),
+            "change_ytd": _safe_num(ytd_chg(s), 2),
+            "high_52w": _safe_num(s.max(), 3 if price < 100 else 2),
+            "low_52w": _safe_num(s.min(), 3 if price < 100 else 2),
+            "rsi_14": _safe_num(rsi_val, 1),
+            "sma_20_dist": _safe_num(d20, 2),
+            "sma_50_dist": _safe_num(d50, 2),
+            "sma_200_dist": _safe_num(d200, 2),
+            "sparkline_20d": spark,
+        })
+    spx_s = get_close(data, "^GSPC")
+    spx_5d = pct_chg(spx_s, 5) if spx_s is not None else None
+    spx_1m = pct_chg(spx_s, 21) if spx_s is not None else None
+    sectors = []
+    pos_sectors = 0
+    for name, ticker in SECTORS.items():
+        s = get_close(data, ticker)
+        if s is None or len(s) < 5: continue
+        r1, r5, r1m, rytd = pct_chg(s, 1), pct_chg(s, 5), pct_chg(s, 21), ytd_chg(s)
+        rel5 = (r5 - spx_5d) if (r5 is not None and spx_5d is not None) else None
+        rel1m = (r1m - spx_1m) if (r1m is not None and spx_1m is not None) else None
+        if r5 is not None and r5 > 0: pos_sectors += 1
+        sectors.append({
+            "symbol": ticker, "name": name,
+            "ret_1d": _safe_num(r1, 2), "ret_5d": _safe_num(r5, 2),
+            "ret_1m": _safe_num(r1m, 2), "ret_ytd": _safe_num(rytd, 2),
+            "rel_5d_vs_spx": _safe_num(rel5, 2), "rel_1m_vs_spx": _safe_num(rel1m, 2),
+        })
+    def _simple_group(mapping):
+        items = []
+        for name, ticker in mapping.items():
+            s = get_close(data, ticker)
+            if s is None or len(s) < 5: continue
+            p = float(s.iloc[-1])
+            items.append({
+                "symbol": ticker, "name": name,
+                "price": _safe_num(p, 4 if p < 10 else 2),
+                "change_1d": _safe_num(pct_chg(s, 1), 2),
+                "change_5d": _safe_num(pct_chg(s, 5), 2),
+                "change_1m": _safe_num(pct_chg(s, 21), 2),
+                "change_ytd": _safe_num(ytd_chg(s), 2),
+            })
+        return items
+    corr = get_correlations(data)
+    corr_obj = None
+    if corr is not None:
+        labels = list(corr.columns)
+        corr_obj = {"labels": labels, "matrix": [[_safe_num(corr.loc[r, c], 2) for c in labels] for r in labels]}
+    options = get_options_structured()
+    vix_num = options.get("vix") or vix_last
+    hyg_s = get_close(data, "HYG")
+    hyg_5d = pct_chg(hyg_s, 5) if hyg_s is not None else 0
+    score = 0
+    if vix_num is not None:
+        if vix_num < 18: score += 1
+        elif vix_num > 24: score -= 1
+    if options.get("vix_term_structure") == "CONTANGO": score += 1
+    elif options.get("vix_term_structure") == "BACKWARDATION": score -= 2
+    if spx_vs_200 is not None: score += 1 if spx_vs_200 > 0 else -1
+    if spx_vs_50 is not None: score += 1 if spx_vs_50 > 0 else -1
+    if pos_sectors >= 5: score += 1
+    elif pos_sectors <= 2: score -= 1
+    if hyg_5d is not None and hyg_5d < -1.0: score -= 1
+    regime = "Risk-On" if score >= 3 else ("Risk-Off" if score <= -2 else ("Mixed" if -1 <= score <= 1 else "Cautious Risk-On"))
+    payload = {
+        "date": date_str,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "market_regime": regime,
+        "core_assets": core_assets,
+        "sectors": sectors,
+        "global_markets": _simple_group(GLOBAL_INDICES),
+        "fx_credit": _simple_group(FIXED_INCOME_FX),
+        "crypto": _simple_group(CRYPTO_EXTENDED),
+        "correlation_matrix": corr_obj,
+        "options": options,
+        "fred": fred_data,
+    }
+    for path in (os.path.join(output_dir, f"data_{date_str}.json"), os.path.join(output_dir, "latest.json")):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, allow_nan=False)
+    print(f"[MarketData] Exported structured JSON: {output_dir}/data_{date_str}.json")
+    return payload
 
 
 def generate_data_block():
@@ -710,7 +946,12 @@ def generate_data_block():
             threads=True,
         )
         print(f"[MarketData] Downloaded {len(data)} rows")
-        return build_data_block(data)
+        fred_data = fetch_fred_data()
+        try:
+            export_structured_json(data, fred_data=fred_data)
+        except Exception as je:
+            print(f'[MarketData] JSON export warning: {je}')
+        return build_data_block(data, fred_data=fred_data)
     except Exception as e:
         return f"[MarketData ERROR: {e}]\n\nFall back to WebSearch for all market data.\n"
 

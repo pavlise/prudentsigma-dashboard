@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>π² — Disciplined Thinking for Markets, Wealth and Risk</title>
-  <meta name="description" content="π² helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
+  <title>PrudentSigma — Disciplined Thinking for Markets, Wealth and Risk</title>
+  <link rel="alternate" type="application/rss+xml" title="PrudentSigma Daily Brief" href="reports/feed.xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta name="description" content="PrudentSigma helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="π²">
-  <meta property="og:title" content="π² — Disciplined Thinking for Markets, Wealth and Risk">
-  <meta property="og:description" content="π² helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
+  <meta property="og:site_name" content="PrudentSigma">
+  <meta property="og:title" content="PrudentSigma — Disciplined Thinking for Markets, Wealth and Risk">
+  <meta property="og:description" content="PrudentSigma helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
   <meta property="og:url" content="https://pavlise.github.io/prudentsigma-dashboard/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="π² — Disciplined Thinking for Markets, Wealth and Risk">
-  <meta name="twitter:description" content="π² helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
+  <meta name="twitter:title" content="PrudentSigma — Disciplined Thinking for Markets, Wealth and Risk">
+  <meta name="twitter:description" content="PrudentSigma helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -195,8 +198,8 @@
   <div class="container">
     <a href="index.html" class="nav-logo">
       <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="104" height="104" rx="6" stroke="url(#idx-nfg)" stroke-width="1.5" fill="none"/>
-        <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#idx-nsg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="56" stroke="url(#idx-nfg)" stroke-width="1.5" opacity="0.5"/>
+        <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#idx-nsg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
         <defs>
           <linearGradient id="idx-nsg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#C5923A"/>
@@ -209,15 +212,14 @@
           </linearGradient>
         </defs>
       </svg>
-      π²
+      PrudentSigma
     </a>
     <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="newsletter.html">Financial News</a>
-      <a href="consulting.html">Consulting</a>
-      <a href="insights.html">Insights</a>
+      <a href="newsletter.html">Daily Brief</a>
       <a href="company-research.html">Research</a>
       <a href="tools.html">Tools</a>
+      <a href="consulting.html">Consulting</a>
+      <a href="about.html">About</a>
     </div>
     <div class="nav-cta">
       <a href="contact.html" class="btn btn-primary">Book a Call</a>
@@ -229,31 +231,8 @@
 </nav>
 
 <!-- TICKER BAR -->
-<div class="ticker-bar">
-  <div class="tradingview-widget-container" style="height:100%;width:100%;">
-    <div class="tradingview-widget-container__widget" style="height:100%;"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:SPX", "title": "S&P 500"},
-        {"proName": "TVC:NDX", "title": "Nasdaq 100"},
-        {"description": "DXY", "proName": "TVC:DXY"},
-        {"description": "Gold", "proName": "TVC:GOLD"},
-        {"description": "Silver", "proName": "TVC:SILVER"},
-        {"description": "WTI Crude", "proName": "TVC:USOIL"},
-        {"description": "BTC/USD", "proName": "BITSTAMP:BTCUSD"},
-        {"description": "EUR/USD", "proName": "FX:EURUSD"},
-        {"description": "GBP/USD", "proName": "FX:GBPUSD"},
-        {"description": "USD/JPY", "proName": "FX:USDJPY"}
-      ],
-      "showSymbolLogo": false,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "dark",
-      "locale": "en"
-    }
-    </script>
-  </div>
+<div class="ticker-bar ps-ticker-bar" data-ticker-src="reports/latest.json">
+  <div class="ps-ticker-track" id="ps-ticker-track"></div>
 </div>
 
 <!-- HERO -->
@@ -262,7 +241,7 @@
   <div class="hero-grid"></div>
   <div class="hero-sigma-bg">
     <svg width="700" height="700" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="#C5923A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="#DFB06A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
     </svg>
   </div>
   <div class="container">
@@ -275,11 +254,11 @@
         Disciplined thinking<br>for <em>markets, wealth</em><br>and risk.
       </h1>
       <p class="hero-subline anim-3">
-        π² helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.
+        PrudentSigma helps serious people make better financial decisions through clear frameworks, institutional-grade insight, and disciplined risk thinking.
       </p>
       <div class="hero-ctas anim-4">
-        <a href="newsletter.html" class="btn btn-primary btn-lg">Join the Newsletter</a>
-        <a href="insights.html" class="btn btn-secondary btn-lg">Explore Insights</a>
+        <a data-latest-report-link href="reports/report_2026-12-21.html" class="btn btn-primary btn-lg">Read Today&rsquo;s Brief</a>
+        <a href="newsletter.html" class="btn btn-secondary btn-lg">Daily Brief Archive</a>
       </div>
     </div>
   </div>
@@ -460,6 +439,13 @@
 </section>
 
 <hr class="rule">
+<!-- LIVE MARKET REGIME & TOP MOVERS -->
+<section class="section" style="padding-top:48px; padding-bottom:24px;">
+  <div class="container">
+    <div id="ps-regime-dashboard" style="display:none;"></div>
+  </div>
+</section>
+
 
 <!-- ABOUT SNIPPET -->
 <section class="section">
@@ -472,7 +458,7 @@
           Years spent at the intersection of brokerage operations, market risk, and execution quality have shaped a perspective that most financial commentary lacks. We know what actually happens on dealing desks, inside risk frameworks, and across regulatory environments.
         </p>
         <p class="body-text" style="margin-bottom:18px;">
-          That experience is rare in public financial content. Most voices in this space have either theory without practice, or entertainment without depth. π² exists to close that gap.
+          That experience is rare in public financial content. Most voices in this space have either theory without practice, or entertainment without depth. PrudentSigma exists to close that gap.
         </p>
         <p class="body-text" style="margin-bottom:32px;">
           Our aim is not to add to the noise. It is to offer a more intelligent, more structured way to think about money, markets, and the decisions that shape financial outcomes.
@@ -482,7 +468,7 @@
       <div class="reveal" style="display:flex; flex-direction:column; gap:20px;">
         <div class="card card--accent">
           <div style="font-family:'DM Mono',monospace; font-size:0.625rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-mid); margin-bottom:16px;">Foundation</div>
-          <p style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:1.25rem; line-height:1.45; color:var(--text-1); font-style:italic;">"Most people lose money because they confuse activity with edge. π² exists to bring structure, judgment, and risk discipline to financial decisions."</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:1.25rem; line-height:1.45; color:var(--text-1); font-style:italic;">"Most people lose money because they confuse activity with edge. PrudentSigma exists to bring structure, judgment, and risk discipline to financial decisions."</p>
         </div>
         <div class="card card--flat" style="padding:24px 32px;">
           <div style="display:flex; flex-direction:column; gap:14px;">
@@ -519,33 +505,33 @@
     </div>
     <div class="grid-3">
 
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-gold">Risk</span></div>
-        <div class="article-card-title">Why Risk Comes Before Return</div>
-        <p class="article-card-excerpt">The most persistent error in investing is not picking the wrong stock. It is structuring decisions around the best case rather than the worst. Understanding asymmetric outcomes changes everything.</p>
+            <a data-latest-report-link href="reports/report_2026-12-21.html" class="article-card reveal">
+        <div><span class="badge badge-gold">Daily Brief</span></div>
+        <div class="article-card-title">Daily Market Brief — Macro Regime, Rates &amp; Trade Ideas</div>
+        <p class="article-card-excerpt">Published every morning before the European open: SPX/NDX/Gold/Silver/Oil technicals, FRED 2s10s &amp; HY credit spreads, sector rotation charts, and ranked trade ideas.</p>
         <div class="article-card-meta">
-          <span class="article-card-date">Jan 2025</span>
-          <span class="btn-ghost" style="font-size:0.75rem;">Read <span>&#8594;</span></span>
+          <span class="article-card-date">Updated Daily</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Read Brief &#8594;</span>
         </div>
       </a>
 
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-muted">Markets</span></div>
-        <div class="article-card-title">The Difference Between Information and Judgment</div>
-        <p class="article-card-excerpt">In markets, most people drown in information while starving for judgment. Having access to data is not the same as knowing what to do with it. The edge is in the filter, not the feed.</p>
+      <a href="company-research.html" class="article-card reveal">
+        <div><span class="badge badge-muted">Research</span></div>
+        <div class="article-card-title">Institutional DCF Valuations: Oracle, Nike &amp; Volkswagen</div>
+        <p class="article-card-excerpt">5-year FCF history, WACC sensitivity matrices, valuation vs current price bars, and structured bull/bear investment theses across global equities.</p>
         <div class="article-card-meta">
-          <span class="article-card-date">Feb 2025</span>
-          <span class="btn-ghost" style="font-size:0.75rem;">Read <span>&#8594;</span></span>
+          <span class="article-card-date">Research Archive</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Explore &#8594;</span>
         </div>
       </a>
 
-      <a href="#" class="article-card reveal">
-        <div><span class="badge badge-teal">Industry</span></div>
-        <div class="article-card-title">What Retail Traders Don't Understand About Brokers</div>
-        <p class="article-card-excerpt">The broker relationship is rarely what it appears. Understanding business models, execution routing, spread construction, and conflicts of interest is essential for anyone serious about markets.</p>
+      <a href="monte-carlo.html" class="article-card reveal">
+        <div><span class="badge badge-muted">Risk Tool</span></div>
+        <div class="article-card-title">Monte Carlo Risk &amp; Hedging Strategy Simulator</div>
+        <p class="article-card-excerpt">Stress-test drawdown distributions, tail risk, and hedging payoffs across thousands of simulated paths directly in your browser.</p>
         <div class="article-card-meta">
-          <span class="article-card-date">Mar 2025</span>
-          <span class="btn-ghost" style="font-size:0.75rem;">Read <span>&#8594;</span></span>
+          <span class="article-card-date">Interactive</span>
+          <span style="font-size:0.75rem; color:var(--gold-mid);">Launch &#8594;</span>
         </div>
       </a>
 
@@ -558,8 +544,8 @@
   <div class="container">
     <div class="grid-2-col">
       <div class="reveal">
-        <span class="label">The π² Note</span>
-        <h2 class="title">Clarity, once a week.</h2>
+        <span class="label">The PrudentSigma Note</span>
+        <h2 class="title">Institutional Daily Market Intelligence.</h2>
         <p class="body-text" style="margin-top:16px; max-width:420px;">A note on markets, risk, capital allocation, and financial judgment. Written for people who want signal over noise.</p>
       </div>
       <div class="reveal" style="display:flex; flex-direction:column; justify-content:center;">
@@ -568,6 +554,7 @@
           <button type="submit" class="btn btn-primary">Join</button>
         </form>
         <p class="newsletter-note">No spam. No clickbait. Unsubscribe anytime.</p>
+        <p style="margin-top:12px;font-family:DM Mono,monospace;font-size:0.75rem;color:var(--text-3);">Or follow automatically via <a href="reports/feed.xml" style="color:#62B8AD;text-decoration:underline;">RSS Feed (feed.xml)</a></p>
         <div class="form-success" id="newsletter-success">You're in. First note arrives this week.</div>
       </div>
     </div>
@@ -619,7 +606,8 @@
       <div class="footer-col">
         <div class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M26 42 L94 42 M38 42 L38 84 M82 42 L82 84" stroke="url(#idx-ffg)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="56" stroke="url(#idx-ffg)" stroke-width="1.5" opacity="0.45"/>
+            <path d="M28 32 L92 32 L57 59 L92 86 L28 86" stroke="url(#idx-ffg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
             <defs>
               <linearGradient id="idx-ffg" x1="26" y1="42" x2="94" y2="84" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C5923A"/>
@@ -628,7 +616,7 @@
               </linearGradient>
             </defs>
           </svg>
-          π²
+          PrudentSigma
         </div>
         <p class="footer-tagline">A finance and decision-intelligence platform for serious people.</p>
       </div>
@@ -637,7 +625,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="newsletter.html">Financial News</a></li>
+          <li><a href="newsletter.html">Daily Brief</a></li>
           <li><a href="insights.html">Insights</a></li>
         </ul>
       </div>
@@ -668,11 +656,11 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-bottom-copy">&copy; 2026 π². All rights reserved.</p>
+      <p class="footer-bottom-copy">&copy; 2026 PrudentSigma. All rights reserved.</p>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Disclaimer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </div>
     </div>
   </div>
@@ -692,14 +680,9 @@
   if (burger) burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
 
   // Newsletter form
-  const form = document.getElementById('newsletter-form');
-  const success = document.getElementById('newsletter-success');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    form.style.display = 'none';
-    if (success) success.classList.add('visible');
-  });
+  // Form submission handled by ps-forms.js
 </script>
 
+<script src="ps-ticker.js" defer></script>
 </body>
 </html>
