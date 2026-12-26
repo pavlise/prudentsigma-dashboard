@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T06:26:28Z",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T06:21:50Z",
   "market_regime": "Risk-On",
   "core_assets": [
     {
@@ -271,7 +271,7 @@
       "change_1m": -47.61,
       "change_ytd": 2.14,
       "high_52w": 35.89,
-      "low_52w": 13.47,
+      "low_52w": 13.6,
       "rsi_14": 38.5,
       "sma_20_dist": -28.62,
       "sma_50_dist": -30.63,
@@ -302,19 +302,18 @@
     {
       "symbol": "BTC-USD",
       "name": "BTC/USD",
-      "price": 49732.12,
-      "change_1d": 5.82,
-      "change_5d": 5.71,
-      "change_1m": -5.74,
-      "change_ytd": -43.95,
+      "price": 48933.35,
+      "change_1d": -0.52,
+      "change_5d": 5.45,
+      "change_1m": 7.88,
+      "change_ytd": -44.85,
       "high_52w": 96929.33,
       "low_52w": 43018.34,
-      "rsi_14": 48.7,
-      "sma_20_dist": 6.83,
-      "sma_50_dist": -12.96,
-      "sma_200_dist": -27.41,
+      "rsi_14": 46.8,
+      "sma_20_dist": 4.51,
+      "sma_50_dist": -13.52,
+      "sma_200_dist": -28.5,
       "sparkline_20d": [
-        43018.3359,
         46408.9492,
         47403.4336,
         47297.5195,
@@ -333,7 +332,8 @@
         44984.3203,
         47983.5195,
         46998.7852,
-        49732.1211
+        49187.4961,
+        48933.3516
       ]
     }
   ],
@@ -423,11 +423,11 @@
     {
       "symbol": "^N225",
       "name": "Nikkei 225",
-      "price": 60260.22,
-      "change_1d": -0.59,
-      "change_5d": -0.37,
-      "change_1m": 4.8,
-      "change_ytd": 16.26
+      "price": 60245.04,
+      "change_1d": -0.61,
+      "change_5d": -0.39,
+      "change_1m": 4.78,
+      "change_ytd": 16.23
     },
     {
       "symbol": "^GDAXI",
@@ -506,49 +506,49 @@
     {
       "symbol": "EURUSD=X",
       "name": "EUR/USD",
-      "price": 1.0711,
-      "change_1d": 0.34,
-      "change_5d": -0.18,
-      "change_1m": -2.36,
-      "change_ytd": -8.84
+      "price": 1.0675,
+      "change_1d": -0.26,
+      "change_5d": 0.03,
+      "change_1m": -2.62,
+      "change_ytd": -9.16
     },
     {
       "symbol": "GBPUSD=X",
       "name": "GBP/USD",
-      "price": 1.2783,
-      "change_1d": 0.25,
+      "price": 1.275,
+      "change_1d": -0.37,
       "change_5d": -0.08,
-      "change_1m": -2.52,
-      "change_ytd": -5.13
+      "change_1m": -2.76,
+      "change_ytd": -5.37
     },
     {
       "symbol": "JPY=X",
       "name": "USD/JPY",
-      "price": 161.93,
-      "change_1d": 0.08,
-      "change_5d": 0.27,
-      "change_1m": 1.71,
-      "change_ytd": 3.32
+      "price": 161.81,
+      "change_1d": 0.12,
+      "change_5d": -0.21,
+      "change_1m": 1.6,
+      "change_ytd": 3.24
     }
   ],
   "crypto": [
     {
       "symbol": "ETH-USD",
       "name": "ETH/USD",
-      "price": 1573.46,
-      "change_1d": 3.24,
-      "change_5d": 0.65,
-      "change_1m": -2.33,
-      "change_ytd": -47.56
+      "price": 1558.2,
+      "change_1d": -0.12,
+      "change_5d": 1.17,
+      "change_1m": 10.33,
+      "change_ytd": -48.07
     },
     {
       "symbol": "SOL-USD",
       "name": "SOL/USD",
-      "price": 61.69,
-      "change_1d": 4.3,
-      "change_5d": 2.34,
-      "change_1m": -10.33,
-      "change_ytd": -51.33
+      "price": 59.87,
+      "change_1d": -2.27,
+      "change_5d": 0.72,
+      "change_1m": 3.97,
+      "change_ytd": -52.77
     }
   ],
   "correlation_matrix": {

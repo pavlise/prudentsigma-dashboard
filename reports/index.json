@@ -1,6 +1,12 @@
 {
   "reports": [
     {
+      "date": "2026-12-26",
+      "display_date": "December 26, 2026",
+      "filename": "report_2026-12-26.html",
+      "title": "Daily Market Report — December 26, 2026"
+    },
+    {
       "date": "2026-12-25",
       "display_date": "December 25, 2026",
       "filename": "report_2026-12-25.html",
