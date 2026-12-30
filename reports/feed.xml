@@ -5,8 +5,15 @@
     <link>https://pavlise.github.io/prudentsigma-dashboard/newsletter.html</link>
     <description>Institutional daily market intelligence — macro pulse, technicals, correlations, and structured trade ideas published before the European open.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 06:32:16 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:23:19 +0000</lastBuildDate>
     <atom:link href="https://pavlise.github.io/prudentsigma-dashboard/reports/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Daily Market Report — December 30, 2026</title>
+      <link>https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-12-30.html</link>
+      <guid isPermaLink="true">https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-12-30.html</guid>
+      <pubDate>Wed, 30 Dec 2026 06:30:00 +0000</pubDate>
+      <description>Institutional daily market intelligence for December 30, 2026: macro pulse, technical snapshot, cross-asset correlations, economic calendar, and structured trade ideas.</description>
+    </item>
     <item>
       <title>Daily Market Report — December 29, 2026</title>
       <link>https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-12-29.html</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-09-09.html</guid>
       <pubDate>Wed, 09 Sep 2026 06:30:00 +0000</pubDate>
       <description>Institutional daily market intelligence for September 9, 2026: macro pulse, technical snapshot, cross-asset correlations, economic calendar, and structured trade ideas.</description>
-    </item>
-    <item>
-      <title>Daily Market Report — September 8, 2026</title>
-      <link>https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-09-08.html</link>
-      <guid isPermaLink="true">https://pavlise.github.io/prudentsigma-dashboard/reports/report_2026-09-08.html</guid>
-      <pubDate>Tue, 08 Sep 2026 06:30:00 +0000</pubDate>
-      <description>Institutional daily market intelligence for September 8, 2026: macro pulse, technical snapshot, cross-asset correlations, economic calendar, and structured trade ideas.</description>
     </item>
   </channel>
 </rss>
