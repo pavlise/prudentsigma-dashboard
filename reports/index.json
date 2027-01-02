@@ -1,6 +1,12 @@
 {
   "reports": [
     {
+      "date": "2027-01-02",
+      "display_date": "January 2, 2027",
+      "filename": "report_2027-01-02.html",
+      "title": "Daily Market Report — January 2, 2027"
+    },
+    {
       "date": "2027-01-01",
       "display_date": "January 1, 2027",
       "filename": "report_2027-01-01.html",
